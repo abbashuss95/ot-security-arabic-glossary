@@ -1,0 +1,27 @@
+name: اقتراح مصطلح · Suggest a term
+description: Suggest a new term or a better Arabic name or explanation
+title: "Term: "
+labels: ["term"]
+body:
+  - type: input
+    id: en
+    attributes:
+      label: English name · الاسم الإنجليزي
+      placeholder: "e.g. Safety PLC"
+    validations:
+      required: true
+  - type: input
+    id: ar
+    attributes:
+      label: Arabic name you use · الاسم العربي الذي تستخدمه
+      placeholder: "مثال: وحدة تحكم السلامة"
+  - type: textarea
+    id: explain
+    attributes:
+      label: Explanation or example · شرح أو مثال
+      description: In your own words. Please don't paste definitions from standards or other glossaries.
+  - type: input
+    id: source
+    attributes:
+      label: Source of the Arabic name, if official · مصدر التسمية إن كانت رسمية
+      placeholder: "e.g. NCA OTCC-1:2022, Appendix A"

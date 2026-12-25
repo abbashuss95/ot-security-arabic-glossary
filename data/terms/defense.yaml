@@ -1,0 +1,164 @@
+# Detection and response
+- id: ot-nsm
+  en: OT Network Security Monitoring
+  abbr: NSM
+  ar: مراقبة أمن شبكة التقنية التشغيلية
+  starter: true
+  def_ar: مراقبة حركة شبكة OT باستمرار لمعرفة الأجهزة الموجودة ومن يتصل بمن وبأي أوامر، وكشف أي شيء غير معتاد. هي "عيون" فريق الأمن داخل المصنع.
+  example_ar: نظام المراقبة يكتشف حاسوبًا محمولًا جديدًا يرسل أوامر S7 إلى وحدات PLC، فيصدر تنبيهًا للفريق.
+  def_en: Continuous monitoring of OT network traffic to see assets and communications and detect anomalies.
+  related: [passive-monitoring, sensor, ids, baseline, five-critical-controls]
+- id: passive-monitoring
+  en: Passive Monitoring
+  ar: المراقبة السلبية
+  def_ar: مراقبة الشبكة بالاستماع فقط إلى نسخة من الحركة دون إرسال أي شيء إلى الأجهزة. هي الطريقة الأكثر أمانًا في OT لأنها لا تؤثر على العملية.
+  example_ar: حساس متصل بمنفذ SPAN يتعرف على كل أجهزة الشبكة خلال أسبوع، دون أن يرسل حزمة واحدة إلى أي منها.
+  def_en: Observing a copy of network traffic without sending anything to devices.
+  related: [span-tap, active-scanning, asset-discovery]
+- id: active-scanning
+  en: Active Scanning
+  ar: الفحص النشط
+  def_ar: إرسال طلبات إلى الأجهزة لمعرفة معلوماتها أو ثغراتها. يعطي تفاصيل أكثر من المراقبة السلبية، لكنه قد يُوقف أجهزة OT القديمة، فيُستخدم بحذر وبتنسيق مع التشغيل وبأدوات تفهم البروتوكولات الصناعية.
+  example_ar: الفريق يقرأ إصدارات البرنامج الثابت لوحدات PLC بطلبات محدودة أثناء الإيقاف المخطط فقط.
+  def_en: Sending requests to devices to learn about them; more detail, more risk in OT.
+  related: [passive-monitoring, dos, asset-discovery]
+- id: asset-discovery
+  en: Asset Discovery
+  ar: اكتشاف الأصول
+  def_ar: التعرف على الأجهزة الموجودة في الشبكة ومعلوماتها مثل النوع والمصنّع والإصدار، بالمراقبة السلبية أو الفحص النشط أو بالحصر اليدوي في الموقع. يغذّي سجل الأصول.
+  example_ar: اكتشاف الأصول يكشف 9 أجهزة لم تكن في سجل الأصول، منها مودم 4G تركه مقاول.
+  def_en: Identifying the devices on a network and their details.
+  related: [asset-inventory, passive-monitoring, active-scanning]
+- id: sensor
+  en: Monitoring Sensor
+  ar: حساس المراقبة
+  def_ar: جهاز أو برنامج يستقبل نسخة من حركة الشبكة من منفذ SPAN أو TAP ويحللها، ثم يرسل النتائج إلى منصة مركزية. لا يقصد به الحساسات الصناعية التي تقيس العملية.
+  example_ar: في كل محطة يُركَّب حساس مراقبة على محوّل غرفة التحكم، وكلها ترسل تنبيهاتها إلى منصة واحدة في مركز العمليات.
+  def_en: A network monitoring appliance that analyzes copied traffic; not a process sensor.
+  related: [span-tap, ot-nsm, field-devices]
+- id: ids
+  en: Intrusion Detection System
+  abbr: IDS
+  ar: نظام كشف التسلل
+  def_ar: نظام يحلل حركة الشبكة أو الأجهزة ويصدر تنبيهًا عند رؤية نمط هجوم معروف أو سلوك غير طبيعي. في OT يُفضَّل الكشف على المنع التلقائي، حتى لا تُقطع حركة مهمة بالخطأ.
+  example_ar: نظام كشف التسلل ينبّه إلى أمر "إيقاف وحدة التحكم" صادر من جهاز ليس محطة هندسية.
+  def_en: A system that analyzes traffic or hosts and alerts on attacks or anomalies.
+  related: [ot-nsm, detection-rule, deep-packet-inspection]
+- id: deep-packet-inspection
+  en: Deep Packet Inspection
+  abbr: DPI
+  ar: الفحص العميق للحزم
+  def_ar: قراءة محتوى الرسائل الصناعية نفسها لا عناوينها فقط، لمعرفة نوع الأمر، هل هو قراءة أم كتابة أم تحميل برنامج. بدونه لا يمكن التفريق بين اتصال طبيعي وأمر خطير على نفس المنفذ.
+  example_ar: الفحص العميق يميز بين أمر Modbus لقراءة قيمة وأمر لكتابة قيمة جديدة، فيسمح بالأول ويُنبّه على الثاني.
+  def_en: Inspecting the contents of industrial protocol messages, such as the function code.
+  related: [industrial-protocol, firewall, ids]
+- id: baseline
+  en: Baseline
+  ar: خط الأساس
+  ar_alt: [الوضع الطبيعي المرجعي]
+  def_ar: صورة موثقة للوضع الطبيعي، مثل الأجهزة الموجودة ومن يتصل بمن ومنطق التحكم الحالي. شبكات OT ثابتة نسبيًا، فأي خروج عن خط الأساس يستحق السؤال.
+  example_ar: خط الأساس يقول إن HMI يتصل بثلاث وحدات PLC فقط، فظهور اتصال برابعة يولّد تنبيهًا.
+  def_en: A documented picture of normal state and behavior used to spot deviations.
+  related: [anomaly-detection, change-management, unauthorized-logic-change, living-off-the-land]
+- id: anomaly-detection
+  en: Anomaly Detection
+  ar: كشف السلوك الشاذ
+  def_ar: كشف ما يختلف عن خط الأساس دون الحاجة إلى معرفة الهجوم مسبقًا، مثل جهاز جديد أو بروتوكول لم يظهر من قبل أو أمر في غير وقته.
+  example_ar: ظهور اتصال RDP من المنطقة المحايدة إلى HMI في منتصف الليل يُعد سلوكًا شاذًا.
+  def_en: Detecting deviations from the baseline without needing a known attack signature.
+  related: [baseline, ids, uba]
+- id: detection-rule
+  en: Detection Rule
+  ar: قاعدة الكشف
+  def_ar: شرط مكتوب يحوّل حدثًا أو نمطًا في البيانات إلى تنبيه، مثل "أي أمر كتابة Modbus من جهاز غير SCADA". القاعدة الجيدة لها هدف واضح وطريقة للتحقق منها.
+  example_ar: قاعدة كشف تنبّه عند تغيّر وضع مفتاح وحدة السلامة من "تشغيل" إلى "برمجة".
+  def_en: A written condition that turns an event or pattern into an alert.
+  related: [ids, siem, mitre-attack-ics]
+- id: uba
+  en: User Behavior Analytics
+  abbr: UBA
+  ar: تحليل سلوكيات المستخدم
+  nca: true
+  def_ar: تحليل طريقة استخدام الحسابات مع الوقت لكشف ما لا يشبه صاحبها، مثل دخول في ساعة غريبة أو من مكان غير معتاد أو صلاحيات لم تُستخدم من قبل.
+  example_ar: حساب مهندس يعمل عادة في الصباح يدخل إلى الخادم الوسيط الساعة 3 فجرًا من دولة أخرى، فيصدر تنبيه.
+  def_en: Analyzing how accounts are used over time to spot unusual behavior.
+  related: [anomaly-detection, insider-threat, siem]
+- id: siem
+  en: Security Information and Event Management
+  abbr: SIEM
+  ar: نظام إدارة المعلومات والأحداث الأمنية
+  def_ar: منصة تجمع السجلات والتنبيهات من أجهزة كثيرة في مكان واحد، وتربط بينها لكشف الهجمات والتحقيق فيها. في OT تُرسل إليها تنبيهات حساس المراقبة وسجلات الخوادم.
+  example_ar: محلل الأمن يرى في SIEM أن تنبيه الدخول الغريب إلى الخادم الوسيط حدث قبل دقيقتين من تنبيه أمر غريب إلى PLC.
+  def_en: A platform that collects and correlates logs and alerts from many sources.
+  related: [soc, detection-rule, ot-nsm]
+- id: soc
+  en: Security Operations Center
+  abbr: SOC
+  ar: مركز العمليات الأمنية
+  def_ar: الفريق والمكان الذي يراقب التنبيهات الأمنية ويحقق فيها ويبدأ الاستجابة. مركز يخدم OT يحتاج محللين يفهمون العملية الصناعية، لا الشبكات فقط.
+  example_ar: محلل في مركز العمليات الأمنية يتصل بمشرف الوردية قبل أي إجراء، لأن عزل جهاز قد يوقف خطًا.
+  def_en: The team and facility that monitors, investigates and responds to security alerts.
+  related: [siem, incident-response]
+- id: threat-intelligence
+  en: Threat Intelligence
+  ar: معلومات التهديدات
+  ar_alt: [استخبارات التهديدات]
+  def_ar: معلومات عن المهاجمين وأساليبهم وأدواتهم والثغرات التي يستغلونها، تساعدك على الاستعداد لما يستهدف قطاعك تحديدًا.
+  example_ar: تقرير يحذر من مجموعة نشطة تستهدف محطات المياه عبر شاشات HMI المكشوفة، فيتأكد الفريق أن شاشاتهم غير مكشوفة.
+  def_en: Information about adversaries, their methods and tools, used to prepare defenses.
+  related: [activity-group, ioc, threat-hunting]
+- id: ioc
+  en: Indicator of Compromise
+  abbr: IOC
+  ar: مؤشر الاختراق
+  def_ar: دليل تقني على أن الاختراق حدث أو يحدث، مثل عنوان IP لخادم المهاجم أو بصمة ملف خبيث. مفيد لكنه يتغير بسرعة، لذلك يُكمَّل بالبحث عن الأساليب.
+  example_ar: الفريق يبحث في سجلات الشبكة عن عنوان IP ورد في تقرير تهديد، فيجد اتصالًا قديمًا به من خادم في المنطقة المحايدة.
+  def_en: Technical evidence of compromise, such as a malicious IP address or file hash.
+  related: [threat-intelligence, ttps, threat-hunting]
+- id: threat-hunting
+  en: Threat Hunting
+  ar: البحث الاستباقي عن التهديدات
+  def_ar: البحث المتعمد عن آثار مهاجم ربما يكون داخل الشبكة دون أن يُطلق أي تنبيه، انطلاقًا من فرضية مثل "ماذا لو كان أحد يستخدم حساب المورد؟".
+  example_ar: فريق البحث يراجع كل جلسات الوصول عن بعد في آخر 90 يومًا بحثًا عن جلسات خارج أوقات العمل.
+  def_en: Proactively searching for adversaries that have not triggered alerts.
+  related: [threat-intelligence, ioc, baseline]
+- id: incident-response
+  en: Incident Response
+  abbr: IR
+  ar: الاستجابة للحوادث
+  starter: true
+  def_ar: الخطوات المنظمة عند وقوع حادث سيبراني، من الكشف والتأكد إلى الاحتواء والإبلاغ ثم الإزالة والاستعادة والدروس المستفادة. في OT تأتي السلامة أولًا، وكل إجراء على العملية يوافق عليه فريق التشغيل.
+  example_ar: عند ظهور رسالة فدية على شاشة HMI، يتبع الفريق دليل الاستجابة، ويبلّغ قائد الحادث، ولا يطفئ أي جهاز قبل التنسيق مع التشغيل.
+  def_en: The organized steps taken when a cybersecurity incident happens, with safety first in OT.
+  related: [playbook, tabletop-exercise, communication-plan, digital-forensics, backup]
+- id: playbook
+  en: Incident Response Playbook
+  ar: دليل الاستجابة
+  def_ar: قائمة خطوات مكتوبة مسبقًا لنوع معين من الحوادث، مثل برامج الفدية على HMI أو تغيير منطق PLC، حتى لا يرتجل الفريق في وقت الضغط.
+  example_ar: دليل "جهاز غريب على الشبكة" يقول للفريق ماذا يجمع أولًا، ومن يبلّغ، ومتى يُفصل الجهاز.
+  def_en: Pre-written steps for responding to a specific type of incident.
+  related: [incident-response, tabletop-exercise]
+- id: tabletop-exercise
+  en: Tabletop Exercise
+  ar: تمارين المحاكاة
+  ar_alt: [تمرين الطاولة]
+  nca: true
+  def_ar: تمرين يجلس فيه الفريق حول طاولة ويناقش خطوة بخطوة كيف سيتصرف في حادث افتراضي، دون لمس أي نظام حقيقي. يكشف الثغرات في الخطط والأدوار قبل الحادث الحقيقي.
+  example_ar: الميسّر يقول "الساعة 2 فجرًا، شاشات غرفة التحكم كلها مقفلة برسالة فدية"، ويسأل كل شخص ماذا سيفعل.
+  def_en: A discussion-based exercise walking through a simulated incident without touching real systems.
+  related: [incident-response, playbook, communication-plan]
+- id: digital-forensics
+  en: Digital Forensics
+  ar: التحليل الجنائي الرقمي
+  def_ar: جمع الأدلة الرقمية وتحليلها بطريقة تحافظ عليها، لمعرفة ما حدث ومتى وكيف. في OT يشمل نسخ منطق التحكم وسجلات الأجهزة وتسجيلات الشبكة، مع الحذر من التأثير على التشغيل.
+  example_ar: قبل استعادة HMI المصاب، يأخذ الفريق نسخة من قرصه وذاكرته لتحليلها لاحقًا.
+  def_en: Collecting and analyzing digital evidence in a way that preserves it.
+  related: [incident-response, backup]
+- id: resilience
+  en: Operational Resilience
+  ar: المرونة التشغيلية
+  ar_alt: [الصمود]
+  def_ar: قدرة الجهة على مواصلة تقديم خدمتها الأساسية أثناء الهجوم أو العطل والعودة سريعًا بعده، مثل التشغيل اليدوي المؤقت والنسخ الاحتياطية والخطط المجرّبة.
+  example_ar: محطة المياه تدرب مشغّليها على تشغيل المضخات يدويًا، فإذا تعطل SCADA تستمر المياه في الوصول للناس.
+  def_en: The ability to keep delivering essential services during disruption and recover quickly.
+  related: [backup, incident-response, availability]

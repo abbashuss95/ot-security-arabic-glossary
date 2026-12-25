@@ -1,0 +1,30 @@
+Content license
+
+The glossary content of this project (the Arabic explanations, examples,
+English definitions and other text in data/, GLOSSARY.md, exports/, print/,
+the figures in src/figures/ and the README files) is licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+You may share and adapt the material for any purpose, including commercially,
+as long as you give appropriate credit, provide a link to the license, and
+indicate if changes were made.
+
+Attribution: "ot-security-arabic-glossary by Abbas Alhamed, CC BY 4.0".
+
+Not covered, and not claimed by this project:
+  - The Arabic term names marked "nca: true" and listed in
+    data/nca-otcc-terms.yaml are taken from Appendix A of the Operational
+    Technology Cybersecurity Controls (OTCC-1:2022), published by the National
+    Cybersecurity Authority (NCA) of the Kingdom of Saudi Arabia. Only the
+    names are used; the NCA's definitions are not copied.
+  - Names of standards, frameworks, products and companies (IEC 62443, NIST,
+    MITRE ATT&CK, SANS, Siemens, Rockwell Automation, Schneider Electric and
+    others) belong to their owners. They are named here only to explain terms.
+
+This project is not affiliated with or endorsed by the NCA, IEC, ISA, NIST,
+MITRE or SANS.
+
+Code (scripts/, src/*.js, src/*.css, src/template.html, tests/) is licensed
+separately under the MIT License (LICENSE-CODE). The bundled Noto Sans fonts in
+src/fonts/ are licensed under the SIL Open Font License 1.1 (src/fonts/OFL.txt).

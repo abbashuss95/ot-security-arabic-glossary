@@ -1,0 +1,150 @@
+# Basics. Field guide: see CONTRIBUTING.md
+- id: ot
+  en: Operational Technology
+  abbr: OT
+  ar: التقنية التشغيلية
+  ar_alt: [التقنيات التشغيلية, الأنظمة التشغيلية]
+  nca: true
+  starter: true
+  def_ar: الأجهزة والبرامج التي تراقب العمليات الفيزيائية وتتحكم فيها مباشرة، مثل ضخ المياه وتوليد الكهرباء وتكرير النفط. الخطأ فيها لا يضيّع بيانات فقط، بل قد يوقف الإنتاج أو يؤذي الناس.
+  example_ar: في محطة تحلية، أجهزة التحكم التي تفتح الصمامات وتشغّل المضخات هي OT، أما بريد الموظفين ونظام الرواتب فهما IT.
+  def_en: Hardware and software that monitor and control physical processes and equipment.
+  related: [it, ics, it-ot-convergence, cps]
+- id: it
+  en: Information Technology
+  abbr: IT
+  ar: تقنية المعلومات
+  nca: true
+  starter: true
+  def_ar: الأنظمة التي تعالج المعلومات وتخزنها وتنقلها، مثل الحواسيب المكتبية والبريد والخوادم وتطبيقات الأعمال.
+  example_ar: نظام الموارد المؤسسية ERP في الشركة جزء من IT، حتى لو كان يستقبل أرقام الإنتاج من المصنع.
+  def_en: Systems used to process, store and transmit information, such as office computers, email and business applications.
+  related: [ot, it-ot-convergence]
+- id: ics
+  en: Industrial Control Systems
+  abbr: ICS
+  ar: أنظمة التحكم الصناعي
+  nca: true
+  starter: true
+  def_ar: اسم جامع لكل أنظمة التحكم في المصانع والمرافق، ويشمل SCADA وDCS وPLC وأنظمة السلامة. كثير من الناس يستخدمه بمعنى OT.
+  example_ar: عندما يقول فريق الأمن "نراقب شبكة ICS" يقصد الشبكة التي تربط وحدات PLC وشاشات HMI وخوادم SCADA.
+  def_en: An umbrella term for control systems used in industry, including SCADA, DCS, PLCs and safety systems.
+  related: [ot, scada, dcs, plc, sis]
+- id: iiot
+  en: Industrial Internet of Things
+  abbr: IIoT
+  ar: إنترنت الأشياء الصناعي
+  nca: true
+  def_ar: حساسات وأجهزة صناعية متصلة بالشبكة أو بالسحابة، ترسل بياناتها مباشرة للتحليل أو الصيانة التنبؤية. تزيد الفائدة وتفتح في الوقت نفسه طرقًا جديدة للدخول إلى شبكة OT.
+  example_ar: حساس اهتزاز على مضخة يرسل قراءاته كل دقيقة إلى منصة سحابية تتنبأ بموعد تعطّل المحمل.
+  def_en: Industrial sensors and devices connected to networks or the cloud for data collection and analytics.
+  related: [mqtt, it-ot-convergence, remote-access]
+- id: cps
+  en: Cyber-Physical System
+  abbr: CPS
+  ar: نظام سيبراني فيزيائي
+  def_ar: نظام يجمع بين البرمجيات والشبكات من جهة، والآلات والعمليات الحقيقية من جهة أخرى، بحيث يؤثر الأمر الرقمي في العالم الفيزيائي.
+  example_ar: نظام تحكم الإشارات في قطار، فالأمر الذي يصدره البرنامج يغيّر حركة قطار حقيقي.
+  def_en: A system where computing and networking directly control physical processes.
+  related: [ot, ics]
+- id: it-ot-convergence
+  en: IT/OT Convergence
+  ar: تقارب تقنية المعلومات والتقنية التشغيلية
+  ar_alt: [دمج IT وOT]
+  def_ar: ربط شبكات OT بشبكات IT لتبادل البيانات، مثل إرسال أرقام الإنتاج إلى الإدارة. يحقق فوائد كبيرة، لكنه يجعل الهجمات التي تبدأ في IT قادرة على الوصول إلى OT إذا لم تُفصل الشبكتان جيدًا.
+  example_ar: كثير من هجمات الفدية بدأت في شبكة المكاتب ثم أوقفت الإنتاج لأن شبكة المصنع كانت متصلة بها بلا منطقة محايدة.
+  def_en: The growing connection of IT and OT networks and data, which brings benefits and new risks.
+  related: [dmz, network-segmentation, ransomware]
+- id: confidentiality
+  en: Confidentiality
+  ar: السرية
+  nca: true
+  def_ar: حماية المعلومة من الاطلاع عليها من غير المصرّح لهم. في OT تأتي غالبًا بعد التوافر والسلامة في الأولوية.
+  example_ar: تشفير ملفات تصميم خط الإنتاج حتى لا يطّلع عليها مورد غير مخوّل.
+  def_en: Protecting information from disclosure to unauthorized people.
+  related: [integrity, availability, cia-triad]
+- id: integrity
+  en: Integrity
+  ar: سلامة المعلومة
+  ar_alt: [النزاهة, سلامة البيانات]
+  nca: true
+  def_ar: ضمان أن البيانات والأوامر لم تُغيَّر بلا تصريح. في OT هي مهمة جدًا لأن قراءة مزيفة أو أمرًا معدّلًا قد يحرّك آلة حقيقية.
+  example_ar: إذا غيّر مهاجم قراءة مستوى الخزان على الشاشة، قد يظن المشغّل أن الخزان نصف ممتلئ وهو على وشك الفيضان.
+  def_en: Assurance that data and commands have not been altered without authorization.
+  related: [confidentiality, availability, cia-triad, stuxnet]
+- id: availability
+  en: Availability
+  ar: التوافر
+  nca: true
+  starter: true
+  def_ar: أن يكون النظام والمعلومة جاهزين للعمل وقت الحاجة. في OT هو الأولوية الأولى غالبًا، لأن توقف التحكم يعني توقف العملية نفسها.
+  example_ar: لا يُعاد تشغيل جهاز HMI لتثبيت تحديث أثناء التشغيل، بل يُنتظر موعد الصيانة المخطط.
+  def_en: Ensuring systems and data are accessible and usable when needed.
+  related: [confidentiality, integrity, cia-triad, patch-management]
+- id: cia-triad
+  en: CIA Triad (and AIC in OT)
+  abbr: CIA
+  ar: ثالوث السرية والسلامة والتوافر
+  def_ar: 'الأهداف الثلاثة للأمن: السرية والسلامة والتوافر. في IT تُقدَّم السرية عادة، أما في OT فالترتيب المعتاد هو التوافر ثم السلامة ثم السرية، وفوقها كلها سلامة الناس.'
+  example_ar: عندما يقترح فريق IT عزل جهاز مصاب فورًا، يسأل فريق OT أولًا عن أثر ذلك على العملية وعلى سلامة الموقع.
+  def_en: The three security goals of confidentiality, integrity and availability; OT usually ranks availability first.
+  related: [confidentiality, integrity, availability, safety]
+- id: safety
+  en: Safety
+  ar: السلامة
+  ar_alt: [السلامة الوظيفية, سلامة الأرواح]
+  starter: true
+  def_ar: حماية الناس والبيئة والمعدات من الأذى. في OT يجب ألا يعرّض أي إجراء أمني السلامة للخطر، وكل خطوة في الاستجابة تمر على فريق التشغيل.
+  example_ar: قبل فصل شبكة وحدة إنتاج، يتأكد الفريق أن نظام السلامة SIS سيبقى قادرًا على إيقاف الوحدة إذا لزم.
+  def_en: Protection of people, the environment and equipment from harm; the top priority in OT.
+  related: [sis, cia-triad, pha]
+- id: criticality
+  en: Criticality
+  ar: درجة الحساسية
+  ar_alt: [درجة الأهمية]
+  nca: true
+  def_ar: مقدار أهمية النظام أو الأصل للعمل، أي ماذا يحدث لو تعطل أو اختُرق. تحدد درجة الحساسية الأولوية في الحماية والمراقبة.
+  example_ar: خادم SCADA الذي يتحكم في شبكة الكهرباء أعلى حساسية من جهاز عرض في غرفة الاجتماعات.
+  def_en: How important a system or asset is to operations, based on the effect of losing it.
+  related: [critical-systems, consequence, asset-inventory]
+- id: critical-systems
+  en: Critical Systems
+  ar: الأنظمة الحساسة
+  nca: true
+  def_ar: الأنظمة التي يؤدي تعطلها أو اختراقها إلى أثر كبير على الخدمة أو السلامة أو الاقتصاد أو الأمن الوطني. ضوابط الهيئة تطلب عناية أكبر بها.
+  example_ar: نظام التحكم في محطة ضخ تغذي مدينة كاملة بالمياه نظام حساس.
+  def_en: Systems whose failure or compromise would have a significant impact.
+  related: [criticality, otcc]
+- id: consequence
+  en: Consequence
+  ar: الآثار المترتبة
+  nca: true
+  def_ar: ما يحدث فعلًا في العالم الحقيقي إذا نجح الهجوم أو وقع العطل، مثل انقطاع الكهرباء أو تسرب مادة أو إصابة. في OT يبدأ تقييم المخاطر من الآثار لا من الثغرات.
+  example_ar: ثغرة في جهاز يتحكم في إنارة المكتب أقل أهمية من ثغرة في جهاز يتحكم في ضغط خط غاز، لأن آثارها أصغر.
+  def_en: The real-world outcome of an event, such as an outage, a release or an injury.
+  related: [impact, risk-assessment, cce]
+- id: impact
+  en: Impact
+  ar: التأثير
+  nca: true
+  def_ar: حجم الضرر الناتج عن حادث على العمل والسلامة والسمعة والالتزامات. يستخدم مع الاحتمالية لحساب المخاطر.
+  example_ar: توقف خط الإنتاج يومًا كاملًا تأثيره مالي كبير، أما توقف طابعة التقارير فتأثيره بسيط.
+  def_en: The magnitude of harm caused by an incident to operations, safety, finances or reputation.
+  related: [consequence, risk-assessment]
+- id: asset
+  en: Asset
+  ar: أصل
+  ar_alt: [الأصول]
+  starter: true
+  def_ar: أي شيء له قيمة ويحتاج حماية، مثل جهاز PLC أو خادم أو برنامج أو حتى ملف منطق التحكم. لا يمكنك حماية أصل لا تعرف بوجوده.
+  example_ar: سجل الأصول في المصنع يضم 400 جهاز، منها 60 وحدة PLC و12 شاشة HMI.
+  def_en: Anything of value that needs protection, including devices, software and data.
+  related: [asset-inventory, criticality]
+- id: legacy-system
+  en: Legacy System
+  ar: نظام قديم
+  ar_alt: [الأنظمة الموروثة]
+  def_ar: نظام ما زال يعمل لكنه خارج دعم المصنّع أو لا يقبل التحديثات، وهو شائع في OT لأن الأجهزة تعمل 20 سنة أو أكثر. يُحمى عادة بضوابط بديلة مثل العزل والمراقبة.
+  example_ar: جهاز HMI يعمل على Windows XP لأن برنامج التحكم لا يعمل على نظام أحدث.
+  def_en: An old system still in use, often unsupported or unpatchable, common in OT.
+  related: [alternative-controls, patch-management, network-segmentation]

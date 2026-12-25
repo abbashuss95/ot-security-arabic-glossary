@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قاموس مصطلحات أمن التقنية التشغيلية | OT Security Arabic Glossary</title>
+<meta name="description" content="قاموس عربي إنجليزي لمصطلحات أمن التقنية التشغيلية وأنظمة التحكم الصناعي، مع شرح بسيط ومثال لكل مصطلح. يعمل دون إنترنت.">
+<meta name="color-scheme" content="light dark">
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<a class="skip" href="#results">انتقل إلى المصطلحات</a>
+<header class="hero">
+  <div class="wrap">
+    <h1>قاموس مصطلحات أمن التقنية التشغيلية</h1>
+    <p>{{TERM_COUNT}} مصطلحًا في أمن OT وأنظمة التحكم الصناعي، لكل مصطلح اسمه بالعربية والإنجليزية وشرح بسيط ومثال من الواقع.</p>
+    <p class="en" dir="ltr">OT/ICS security terms in Arabic and English, with a plain explanation and an example.</p>
+    <div class="meta"><span>{{NCA_COUNT}} مصطلحًا بالتسمية العربية للهيئة الوطنية للأمن السيبراني</span><span>يعمل دون إنترنت</span><span>الإصدار {{VERSION}}</span></div>
+  </div>
+</header>
+
+<div class="bar" role="search">
+  <div class="wrap">
+    <div class="searchrow">
+      <div class="searchbox" id="searchbox">
+        <label for="q" class="skip">ابحث عن مصطلح</label>
+        <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="ابحث بالعربية أو الإنجليزية: PLC، المنطقة المحايدة، Modbus…" aria-describedby="count">
+        <button class="clear" id="clear" type="button" aria-label="مسح البحث">×</button>
+      </div>
+      <select class="tool" id="sort" aria-label="الترتيب">
+        <option value="cat">حسب القسم</option>
+        <option value="ar">أبجدي عربي</option>
+        <option value="en">أبجدي إنجليزي</option>
+      </select>
+      <button class="tool" id="cards" type="button">بطاقات تعلّم</button>
+      <button class="tool" id="print" type="button">طباعة / PDF</button>
+      <button class="tool" id="theme" type="button" aria-label="تبديل الوضع الليلي">الوضع الليلي</button>
+    </div>
+    <div class="chips" id="chips" aria-label="تصفية حسب القسم"></div>
+    <div class="status"><span id="count" aria-live="polite"></span><span id="hint">اضغط / للبحث، وEsc للمسح</span></div>
+  </div>
+</div>
+
+<main class="wrap" id="main">
+  <section class="intro noprint" id="intro">
+    <h2>جديد في أمن OT؟ ابدأ من هنا</h2>
+    <ol>
+      <li>اضغط على <b>ابدأ هنا</b> في الأعلى لترى أهم {{STARTER_COUNT}} مصطلحًا تحتاجها أولًا.</li>
+      <li>اكتب أي كلمة في البحث بالعربية أو الإنجليزية، حتى لو بدون همزات أو تشكيل.</li>
+      <li>اضغط على المصطلحات المرتبطة أسفل كل بطاقة لتنتقل بينها، وجرّب <b>بطاقات تعلّم</b> لتختبر نفسك.</li>
+    </ol>
+  </section>
+  <section id="results" class="grid" aria-label="المصطلحات"></section>
+  <p class="empty" id="empty" hidden>لا توجد نتائج. جرّب كلمة أقصر، أو اكتبها بالإنجليزية، أو <a href="#" id="reset">اعرض كل المصطلحات</a>.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>المحتوى من كتابة المشروع ومرخّص بـ CC BY 4.0. التسميات العربية المعلّمة بـ «تسمية الهيئة» مأخوذة من ملحق المصطلحات في ضوابط الأمن السيبراني للأنظمة التشغيلية (OTCC-1:2022) الصادرة عن الهيئة الوطنية للأمن السيبراني، أما الشروح فمن كتابة المشروع. المشروع غير تابع للهيئة.</p>
+    <p dir="ltr">ot-security-arabic-glossary · version {{VERSION}} · content CC BY 4.0 · code MIT · font Noto Sans (SIL OFL 1.1)</p>
+  </div>
+</footer>
+
+<dialog id="fc" aria-labelledby="fc-title">
+  <div class="fc">
+    <div class="fc-head"><h2 id="fc-title">بطاقات تعلّم</h2><button class="tool" id="fc-close" type="button">إغلاق</button></div>
+    <div class="fc-actions">
+      <label><input type="radio" name="fcside" value="en" checked> أرني الإنجليزي وأخمّن العربي</label>
+      <label><input type="radio" name="fcside" value="ar"> أرني العربي وأخمّن الشرح</label>
+    </div>
+    <div class="fc-card" id="fc-card" aria-live="polite">
+      <div class="fc-front" id="fc-front"></div>
+      <div class="fc-back" id="fc-back"></div>
+    </div>
+    <div class="fc-actions">
+      <button class="tool primary" id="fc-flip" type="button">اقلب البطاقة</button>
+      <button class="tool" id="fc-next" type="button">التالية</button>
+      <button class="tool" id="fc-open" type="button">افتح المصطلح</button>
+    </div>
+    <p class="fc-count" id="fc-count"></p>
+  </div>
+</dialog>
+
+<script type="application/json" id="glossary-data">{{DATA}}</script>
+<template id="fig-purdue">{{FIG_PURDUE}}</template>
+<template id="fig-zones">{{FIG_ZONES}}</template>
+<script>
+{{SEARCH_JS}}
+</script>
+<script>
+{{APP_JS}}
+</script>
+</body>
+</html>

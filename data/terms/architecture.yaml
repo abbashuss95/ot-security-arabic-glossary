@@ -1,0 +1,141 @@
+# Architecture and networks
+- id: purdue-model
+  en: Purdue Model
+  ar: نموذج بيردو
+  ar_alt: [نموذج بوردو, النموذج المرجعي لبيردو]
+  starter: true
+  figure: purdue
+  def_ar: طريقة لترتيب شبكة المصنع في مستويات، من المستوى 0 حيث العملية الفيزيائية، إلى المستوى 5 حيث شبكة الشركة والإنترنت، وبينهما منطقة محايدة. يساعدك على معرفة مكان كل جهاز ومن يحق له أن يتصل بمن.
+  example_ar: يقول المهندس "هذا المؤرّخ في المستوى 3، فلا يجوز أن يتصل به جهاز من المستوى 4 مباشرة، بل عبر المنطقة المحايدة".
+  def_en: A reference model that arranges industrial networks into levels from the physical process (0) to the enterprise (5).
+  related: [purdue-levels, dmz, network-segmentation, zone]
+- id: purdue-levels
+  en: Purdue Levels 0 to 5
+  ar: مستويات نموذج بيردو
+  def_ar: "المستوى 0: الحساسات والمشغّلات. المستوى 1: وحدات PLC وRTU. المستوى 2: شاشات HMI وأنظمة الإشراف في المنطقة. المستوى 3: عمليات الموقع مثل المؤرّخ وخوادم التحديث. المستوى 3.5: المنطقة المحايدة. المستويان 4 و5: شبكة الشركة والأنظمة الإدارية والإنترنت."
+  example_ar: عند رسم شبكة محطة مياه، تضع حساس المستوى في 0، ووحدة PLC للمضخات في 1، وشاشة غرفة التحكم في 2.
+  def_en: "Level 0: field devices. 1: controllers. 2: supervisory HMIs. 3: site operations. 3.5: DMZ. 4-5: enterprise and internet."
+  related: [purdue-model, field-devices, plc, hmi, historian, dmz]
+- id: dmz
+  en: Demilitarized Zone (IT/OT DMZ)
+  abbr: DMZ
+  ar: المنطقة المحايدة
+  ar_alt: [المنطقة منزوعة السلاح, المستوى 3.5]
+  nca: true
+  starter: true
+  def_ar: شبكة صغيرة بين شبكة الشركة وشبكة OT، توضع فيها الأنظمة التي يحتاجها الطرفان مثل نسخة من المؤرّخ وخادم التحديثات والخادم الوسيط. القاعدة الذهبية أن لا يمر أي اتصال مباشر من IT إلى OT، بل ينتهي كل اتصال داخل المنطقة المحايدة.
+  example_ar: موظفو الإدارة يقرؤون تقارير الإنتاج من نسخة المؤرّخ في المنطقة المحايدة، ولا يصلون أبدًا إلى المؤرّخ الأصلي في المستوى 3.
+  def_en: A buffer network between IT and OT where shared services sit, so no traffic passes directly between them.
+  related: [purdue-model, firewall, jump-host, data-diode, historian]
+- id: network-segmentation
+  en: Network Segmentation
+  ar: تقسيم الشبكة
+  nca: true
+  starter: true
+  def_ar: تقسيم الشبكة إلى أجزاء أصغر وتحديد ما يسمح بمروره بينها، حتى لا ينتشر الهجوم من جزء إلى كل الشبكة. من أهم ضوابط OT وأكثرها أثرًا.
+  example_ar: بعد التقسيم، فيروس أصاب شاشة في خط التعبئة لم يصل إلى وحدات التحكم في وحدة المعالجة.
+  def_en: Dividing a network into smaller parts and controlling traffic between them to limit the spread of attacks.
+  related: [network-segregation, zone, conduit, firewall, vlan, defense-in-depth]
+- id: network-segregation
+  en: Network Segregation
+  ar: فصل الشبكة
+  nca: true
+  def_ar: فصل شبكتين بشكل أقوى من التقسيم، بحيث لا يوجد بينهما اتصال إلا عبر نقطة محددة ومراقبة، أو لا يوجد اتصال إطلاقًا. يُستخدم للأنظمة الأكثر حساسية مثل أنظمة السلامة.
+  example_ar: شبكة نظام السلامة SIS مفصولة عن شبكة التحكم العادية، ولا يمر بينهما إلا عدد محدود من القراءات عبر جدار ناري مخصص.
+  def_en: Stronger separation of networks so they connect only through a defined, controlled point, or not at all.
+  related: [network-segmentation, air-gap, data-diode]
+- id: zone
+  en: Zone (Security Zone)
+  ar: المنطقة
+  ar_alt: [المنطقة الأمنية]
+  nca: true
+  starter: true
+  figure: zones
+  def_ar: مجموعة من الأصول تتشارك نفس متطلبات الأمن ونفس مستوى الخطورة، فتُحمى معًا كوحدة واحدة. مفهوم أساسي في IEC 62443.
+  example_ar: كل وحدات PLC وشاشات HMI في وحدة التقطير منطقة واحدة، ونظام السلامة الخاص بها منطقة أخرى أشد حماية.
+  def_en: A group of assets sharing the same security requirements, protected as one unit (IEC 62443).
+  related: [conduit, security-level, iec-62443, purdue-model]
+- id: conduit
+  en: Conduit
+  ar: القناة
+  ar_alt: [قناة الاتصال]
+  figure: zones
+  def_ar: مسار الاتصال المسموح بين منطقتين، مع الضوابط التي تحميه مثل الجدار الناري وقواعده. في IEC 62443 لا يحق لمنطقتين أن تتصلا إلا عبر قناة معرّفة.
+  example_ar: القناة بين منطقة التحكم ومنطقة المؤرّخ تسمح فقط بقراءة البيانات عبر منفذ واحد، وكل شيء آخر ممنوع.
+  def_en: A defined communication path between zones, with the controls that protect it (IEC 62443).
+  related: [zone, firewall, choke-point]
+- id: choke-point
+  en: Choke Point
+  ar: نقاط اتصال محددة
+  ar_alt: [نقطة الاختناق]
+  nca: true
+  def_ar: نقطة واحدة مقصودة يجب أن يمر منها كل الاتصال بين جزأين من الشبكة، فيسهل مراقبتها والتحكم فيها. وجود طرق جانبية يفسد الفكرة.
+  example_ar: كل الاتصال بين شبكة الشركة وشبكة المصنع يمر عبر جدار ناري واحد في المنطقة المحايدة، ولا يوجد أي اتصال آخر.
+  def_en: A deliberate single point through which all traffic between network parts must pass.
+  related: [conduit, dmz, firewall]
+- id: firewall
+  en: Firewall (Industrial Firewall)
+  ar: الجدار الناري
+  ar_alt: [جدار الحماية]
+  starter: true
+  def_ar: جهاز يسمح أو يمنع الاتصال بين الشبكات حسب قواعد. الجدار الناري الصناعي يفهم أيضًا البروتوكولات الصناعية، فيستطيع مثلًا السماح بالقراءة ومنع الكتابة في Modbus.
+  example_ar: قاعدة في الجدار تسمح لخادم SCADA وحده بالاتصال بوحدات PLC على المنفذ 502، وتمنع كل الأجهزة الأخرى.
+  def_en: A device that allows or blocks traffic by rules; industrial firewalls also understand OT protocols.
+  related: [conduit, deep-packet-inspection, network-segmentation]
+- id: air-gap
+  en: Air Gap
+  ar: العزل الهوائي
+  ar_alt: [العزل التام]
+  def_ar: عزل الشبكة عزلًا فيزيائيًا تامًا عن أي شبكة أخرى. نادرًا ما يكون حقيقيًا، لأن الناس ينقلون الملفات بذاكرات USB وأجهزة الموردين، وهكذا وصل ستوكسنت إلى منشأة معزولة.
+  example_ar: شبكة "معزولة" يدخلها فني كل شهر بحاسوب محمول متصل بالإنترنت ليست معزولة فعلًا.
+  def_en: Complete physical isolation of a network; rarely as complete as believed.
+  related: [network-segregation, removable-media, stuxnet]
+- id: vlan
+  en: Virtual LAN
+  abbr: VLAN
+  ar: الشبكة المحلية الافتراضية
+  def_ar: تقسيم منطقي لشبكة على نفس المحوّلات، بحيث لا ترى الأجهزة في VLAN مختلفة بعضها إلا عبر جهاز توجيه أو جدار. مفيد للتقسيم لكنه ليس جدارًا ناريًا بحد ذاته.
+  example_ar: كاميرات المراقبة في VLAN مستقلة عن وحدات PLC رغم أنها على نفس المحوّل.
+  def_en: A logical network separation on shared switches.
+  related: [network-segmentation, firewall]
+- id: span-tap
+  en: SPAN Port and Network TAP
+  ar: منفذ المراقبة ونقطة التنصّت
+  ar_alt: [منفذ النسخ, TAP]
+  def_ar: طريقتان لأخذ نسخة من حركة الشبكة دون التأثير عليها، لإرسالها إلى حساس المراقبة. SPAN إعداد في المحوّل، وTAP جهاز يركّب على الكابل.
+  example_ar: يُضبط منفذ SPAN في محوّل غرفة التحكم ليرسل نسخة من كل حركة وحدات PLC إلى حساس المراقبة.
+  def_en: Ways to copy network traffic for monitoring without affecting it; SPAN is a switch feature, a TAP is a device.
+  related: [passive-monitoring, ot-nsm, sensor]
+- id: remote-access
+  en: Remote Access
+  ar: الوصول عن بعد
+  starter: true
+  def_ar: دخول شخص من خارج الموقع إلى أنظمة OT، مثل مورد يدعم النظام أو مهندس من البيت. من أكثر طرق الاختراق شيوعًا، لذلك يجب أن يمر عبر خادم وسيط مع تحقق متعدد العوامل وموافقة وتسجيل للجلسة.
+  example_ar: المورد يطلب الدخول، فيوافق مشرف الوردية لمدة ساعتين فقط، وتُسجَّل الجلسة كاملة ثم يُغلق الحساب.
+  def_en: Access to OT systems from outside the site; must be controlled, approved and recorded.
+  related: [jump-host, mfa, supply-chain-attack, five-critical-controls]
+- id: rbac
+  en: Role-Based Access Control
+  abbr: RBAC
+  ar: التحكم في الوصول بناءً على الأدوار
+  nca: true
+  def_ar: إعطاء الصلاحيات حسب الدور الوظيفي لا حسب الشخص، فالمشغّل يرى ويشغّل، والمهندس يعدّل، والمورد يصل إلى نظامه فقط.
+  example_ar: حساب "مشغّل" في HMI لا يستطيع تغيير حدود الإنذار، أما حساب "مهندس" فيستطيع.
+  def_en: Granting permissions by job role rather than by individual.
+  related: [access-control, least-privilege]
+- id: access-control
+  en: Access Control
+  ar: التحكم في الوصول/الدخول
+  nca: true
+  def_ar: تحديد من يحق له الدخول إلى ماذا، وماذا يستطيع أن يفعل، سواء كان الدخول فعليًا إلى غرفة التحكم أو منطقيًا إلى نظام.
+  example_ar: باب غرفة الخوادم يفتح ببطاقة لفريق محدد، وكل دخول يُسجَّل.
+  def_en: Controlling who can access what, and what they can do, both physically and logically.
+  related: [rbac, least-privilege, mfa]
+- id: mfa
+  en: Multi-Factor Authentication
+  abbr: MFA
+  ar: التحقق متعدد العوامل
+  def_ar: إثبات الهوية بأكثر من طريقة، مثل كلمة مرور ورمز من الهاتف. ضروري لكل دخول عن بعد إلى OT، لأن كلمات المرور تُسرق.
+  example_ar: حتى لو سرق المهاجم كلمة مرور المورد، لن يدخل الخادم الوسيط دون الرمز الذي يصل إلى هاتف المورد.
+  def_en: Proving identity with more than one factor, such as a password and a phone code.
+  related: [remote-access, jump-host, access-control]
