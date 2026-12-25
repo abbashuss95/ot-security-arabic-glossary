@@ -82,8 +82,9 @@ class OutputTests(unittest.TestCase):
     def test_page_is_self_contained(self):
         html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
         self.assertNotIn("{{", html)
+        head = html.split("<script type=\"application/json\"")[0].replace("http://www.w3.org/2000/svg", "")
         for bad in ("http://", "src=\"http", "href=\"http", "@import", "fonts.googleapis"):
-            self.assertNotIn(bad, html.split("<script type=\"application/json\"")[0], bad)
+            self.assertNotIn(bad, head, bad)
         self.assertIn('dir="rtl"', html)
 
     def test_pdf_exists(self):
