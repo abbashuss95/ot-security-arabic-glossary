@@ -1,7 +1,8 @@
 name: pages
 
 # Publishes the search page (docs/) to GitHub Pages.
-# One-time setup: Settings > Pages > Source: GitHub Actions.
+# One-time setup after the repository is public: Settings > Pages > Source: GitHub Actions.
+# While the repository is private the job is skipped, so it doesn't fail.
 on:
   push:
     branches: [main]
@@ -19,6 +20,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
