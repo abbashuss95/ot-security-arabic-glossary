@@ -11,7 +11,7 @@ Outputs:
     exports/glossary.json    for programs
     exports/flashcards.tsv   front/back cards for Anki or Quizlet
 
-Needs Python 3.9+ and PyYAML.
+Needs Python 3.10+ and PyYAML.
 """
 from __future__ import annotations
 
