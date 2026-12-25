@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1 · 2026-12-25
+
+- PDF: the header text no longer touches or runs past the right edge; inner padding in print.
+- Page: related-term jumps keep the title visible; one clear button; smaller bar on phones.
+- Wording: "سلامة المعلومة" used for integrity in the CIA triad, so it is not confused with safety; clearer TRITON example.
+- Zones diagram shown once (on the zone term).
+- Tests: cut-off checks at six screen widths and in the print layout; link, image and anchor checks for the Markdown files.
+
 ## 1.0.0 · 2026-12-25
 
 First release.

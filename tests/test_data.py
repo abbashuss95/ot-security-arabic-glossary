@@ -94,3 +94,28 @@ class OutputTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LinkTests(unittest.TestCase):
+    """Every relative link and image in the Markdown files points to a file that exists."""
+
+    def test_relative_links_and_images_exist(self):
+        import re
+        missing = []
+        for md in ROOT.glob("*.md"):
+            text = md.read_text(encoding="utf-8")
+            targets = re.findall(r"\]\(([^)\s]+)\)", text) + re.findall(r'src="([^"]+)"', text)
+            for t in targets:
+                if t.startswith(("http://", "https://", "#", "mailto:", "../../issues")):
+                    continue
+                path = t.split("#")[0]
+                if path and not (ROOT / path).exists():
+                    missing.append(f"{md.name}: {t}")
+        self.assertEqual(missing, [])
+
+    def test_glossary_md_section_anchors_exist(self):
+        import re
+        text = (ROOT / "GLOSSARY.md").read_text(encoding="utf-8")
+        headings = {re.sub(r"\s+", "-", h.strip()) for h in re.findall(r"^## (.+)$", text, re.M)}
+        for anchor in re.findall(r"\]\(#([^)]+)\)", text):
+            self.assertIn(anchor, headings)

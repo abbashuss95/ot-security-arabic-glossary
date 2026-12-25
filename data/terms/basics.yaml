@@ -59,7 +59,7 @@
   en: Confidentiality
   ar: السرية
   nca: true
-  def_ar: حماية المعلومة من الاطلاع عليها من غير المصرّح لهم. في OT تأتي غالبًا بعد التوافر والسلامة في الأولوية.
+  def_ar: حماية المعلومة من الاطلاع عليها من غير المصرّح لهم. في OT تأتي غالبًا بعد التوافر وسلامة المعلومة في الأولوية.
   example_ar: تشفير ملفات تصميم خط الإنتاج حتى لا يطّلع عليها مورد غير مخوّل.
   def_en: Protecting information from disclosure to unauthorized people.
   related: [integrity, availability, cia-triad]
@@ -84,8 +84,8 @@
 - id: cia-triad
   en: CIA Triad (and AIC in OT)
   abbr: CIA
-  ar: ثالوث السرية والسلامة والتوافر
-  def_ar: 'الأهداف الثلاثة للأمن: السرية والسلامة والتوافر. في IT تُقدَّم السرية عادة، أما في OT فالترتيب المعتاد هو التوافر ثم السلامة ثم السرية، وفوقها كلها سلامة الناس.'
+  ar: ثالوث السرية وسلامة المعلومة والتوافر
+  def_ar: 'الأهداف الثلاثة للأمن: السرية وسلامة المعلومة والتوافر. في IT تُقدَّم السرية عادة، أما في OT فالترتيب المعتاد هو التوافر ثم سلامة المعلومة ثم السرية، وفوقها كلها سلامة الناس.'
   example_ar: عندما يقترح فريق IT عزل جهاز مصاب فورًا، يسأل فريق OT أولًا عن أثر ذلك على العملية وعلى سلامة الموقع.
   def_en: The three security goals of confidentiality, integrity and availability; OT usually ranks availability first.
   related: [confidentiality, integrity, availability, safety]

@@ -164,6 +164,47 @@ await check('mobile width: no sideways scrolling and search works', async () => 
   await p.close();
 });
 
+// Finds any element that sticks out of the screen, or out of its card or header, so nothing is cut off.
+const OVERFLOW_JS = `(() => {
+  const vw = document.documentElement.clientWidth, bad = [];
+  const boxOf = (e) => e.closest('.card, header.hero, .bar, .intro, footer');
+  for (const e of document.querySelectorAll('body *')) {
+    if (e.closest('dialog, template, .skip, .chips, svg') || !e.getClientRects().length) continue;
+    const r = e.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) continue;
+    if (r.left < -1 || r.right > vw + 1) bad.push((e.id || e.className || e.tagName) + ' outside screen ' + Math.round(r.left) + '..' + Math.round(r.right));
+    const box = boxOf(e);
+    if (box && box !== e && !e.matches('.wrap')) {
+      // Text must stay inside the box's padding, so it never touches or crosses the edge.
+      const inner = box.matches('header.hero, .bar, footer') ? box.querySelector('.wrap') : box;
+      const cs = getComputedStyle(inner), br = inner.getBoundingClientRect();
+      const left = br.left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth) - 1;
+      const right = br.right - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth) + 1;
+      if (r.left < left || r.right > right) bad.push((e.id || e.className || e.tagName) + ' touches or crosses the edge of ' + box.className);
+      const outer = box.getBoundingClientRect();
+      if (left < outer.left + 3 || right > outer.right - 3) bad.push('no side padding inside ' + box.className);
+    }
+  }
+  return [...new Set(bad)].slice(0, 8);
+})()`;
+
+for (const width of [320, 375, 414, 768, 1024, 1440]) {
+  await check(`nothing is cut off at ${width}px wide`, async () => {
+    const p = await open('?theme=light', { width, height: 900, isMobile: width < 700, hasTouch: width < 700 });
+    const bad = await p.evaluate(OVERFLOW_JS);
+    eq(bad.length, 0, bad.join(' | '));
+    await p.close();
+  });
+}
+
+await check('nothing is cut off in the print layout (A4)', async () => {
+  const p = await open('?print=1&theme=light', { width: 718, height: 1000 });
+  await p.emulateMediaType('print');
+  const bad = await p.evaluate(OVERFLOW_JS);
+  eq(bad.length, 0, bad.join(' | '));
+  await p.close();
+});
+
 await browser.close();
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
