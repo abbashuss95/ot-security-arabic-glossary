@@ -46,6 +46,9 @@ header.hero{background:var(--brand);color:var(--brand-ink);padding:26px 0 22px}
 .searchbox.has-text .clear{display:block}
 button.tool,select.tool{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:.5rem .75rem;cursor:pointer;white-space:nowrap}
 button.tool:hover{border-color:var(--brand)}
+button.tool,select.tool{line-height:1.4;min-height:40px}
+select.tool{-webkit-appearance:none;appearance:none;padding-inline-end:2rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236b7b76' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left .7rem center;background-size:11px 8px}
+.searchbox input::placeholder{color:var(--mute);opacity:1}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .chip{font:inherit;font-size:.88rem;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:99px;padding:.2rem .75rem;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
@@ -114,17 +117,18 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .fc-count{font-size:.85rem;color:var(--mute);text-align:center}
 
 @media (max-width:640px){
-  html{scroll-padding-top:190px}
+  html{scroll-padding-top:12px}
   .searchrow{flex-wrap:wrap}
   .searchbox{flex-basis:100%}
   .grid{grid-template-columns:1fr}
   .hero{padding:18px 0 16px}
-  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
-  .chip{flex:0 0 auto}
+  .bar{position:static}
   .intro{display:none}
   #hint{display:none}
   .searchrow{gap:6px}
   button.tool,select.tool{font-size:.85rem;padding:.4rem .6rem}
+  select.tool{padding-inline-end:1.9rem;background-position:left .6rem center}
+  .hero .meta span{border-radius:10px}
   #print{display:none}
   .bar{padding:8px 0}
   .chips{margin-top:6px}
