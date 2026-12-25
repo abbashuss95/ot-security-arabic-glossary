@@ -1,0 +1,30 @@
+# The seven groups the glossary is sorted into.
+# id: used as the file name in data/terms/<id>.yaml and in the search page filter.
+- id: basics
+  ar: أساسيات
+  en: Basics
+  about_ar: الكلمات التي تحتاجها قبل أي شيء آخر، مثل الفرق بين IT وOT ومعنى السلامة والتوافر.
+- id: devices
+  ar: الأنظمة والأجهزة
+  en: Systems and devices
+  about_ar: الأجهزة والأنظمة التي تشغّل المصنع أو المحطة، من الحسّاس في الميدان إلى شاشة المشغّل.
+- id: protocols
+  ar: البروتوكولات
+  en: Protocols
+  about_ar: اللغات التي تتخاطب بها أجهزة التحكم، وأغلبها قديم ولا يحتوي على حماية.
+- id: architecture
+  ar: العمارة والشبكات
+  en: Architecture and networks
+  about_ar: كيف تُرتَّب شبكة OT في مستويات ومناطق، ومن أين يمر الاتصال بينها.
+- id: standards
+  ar: المعايير والحوكمة
+  en: Standards and governance
+  about_ar: المعايير والضوابط والإجراءات التي تنظّم أمن OT، ومنها ضوابط الهيئة الوطنية للأمن السيبراني وIEC 62443.
+- id: threats
+  ar: الهجمات والتهديدات
+  en: Threats and attacks
+  about_ar: أشهر الهجمات على الأنظمة الصناعية وأساليب المهاجمين، مع أمثلة حقيقية.
+- id: defense
+  ar: الكشف والاستجابة
+  en: Detection and response
+  about_ar: كيف تراقب شبكة OT وتكتشف الأمر الغريب وتتصرف عند وقوع حادث.

@@ -1,0 +1,110 @@
+# Protocols
+- id: industrial-protocol
+  en: Industrial Protocol
+  ar: بروتوكول صناعي
+  starter: true
+  def_ar: مجموعة قواعد تتخاطب بها أجهزة التحكم. صُمم أغلبها قبل عقود لشبكات معزولة، لذلك لا يتحقق من هوية المرسل ولا يشفّر البيانات، وأي جهاز في الشبكة يستطيع إرسال أمر.
+  example_ar: جهاز غريب يتصل بشبكة المصنع يستطيع غالبًا إرسال أمر Modbus لإيقاف مضخة، لأن البروتوكول لا يسأل من أنت.
+  def_en: A communication protocol used between industrial devices, often without authentication or encryption.
+  related: [modbus, dnp3, iec-104, deep-packet-inspection, ethernet-ip, bacnet]
+- id: modbus
+  en: Modbus (TCP and RTU)
+  ar: مودبس
+  starter: true
+  def_ar: من أقدم البروتوكولات الصناعية وأكثرها انتشارًا، ظهر عام 1979. له نسخة تسلسلية (RTU) ونسخة على الشبكة (TCP على المنفذ 502)، ولا يحتوي على أي تحقق من الهوية.
+  example_ar: قراءة قيمة الحرارة من جهاز تتم بأمر "اقرأ السجل 40001"، وكتابة قيمة جديدة بأمر "اكتب" بنفس السهولة.
+  def_en: A simple, widely used industrial protocol from 1979, with serial (RTU) and TCP (port 502) variants and no authentication.
+  related: [industrial-protocol, frostygoop, deep-packet-inspection]
+- id: dnp3
+  en: DNP3
+  ar: بروتوكول DNP3
+  def_ar: بروتوكول لربط مراكز التحكم بوحدات RTU في قطاعات الكهرباء والمياه، يدعم الأحداث المختومة بالوقت. يعمل على TCP منفذ 20000، وله امتداد للتحقق الآمن (Secure Authentication) قليل الاستخدام.
+  example_ar: مركز التحكم في شركة كهرباء يستقبل من RTU في محطة فرعية حدث "فُتح القاطع الساعة 10:15:03".
+  def_en: A SCADA protocol common in electric and water utilities, usually on TCP port 20000.
+  related: [rtu, scada, iec-104]
+- id: iec-104
+  en: IEC 60870-5-104
+  abbr: IEC 104
+  ar: بروتوكول IEC 104
+  def_ar: معيار دولي لربط مراكز التحكم بمحطات الكهرباء عبر الشبكة، ويعمل على TCP منفذ 2404. منتشر في أوروبا والشرق الأوسط، واستخدمه هجوم Industroyer لفتح القواطع.
+  example_ar: مركز التحكم الوطني يرسل أمر "افتح القاطع" إلى محطة تحويل باستخدام IEC 104.
+  def_en: An international telecontrol protocol for power systems over TCP port 2404.
+  related: [industroyer, rtu, dnp3]
+- id: iec-61850
+  en: IEC 61850 (GOOSE, MMS)
+  ar: معيار IEC 61850
+  def_ar: معيار لأتمتة محطات التحويل الكهربائية، يحدد كيف تتواصل أجهزة IED. يشمل رسائل GOOSE السريعة جدًا بين الأجهزة، وبروتوكول MMS بين الأجهزة ونظام التحكم.
+  example_ar: عند حدوث عطل، يرسل مرحّل الحماية رسالة GOOSE إلى قاطع آخر خلال بضعة أجزاء من الألف من الثانية.
+  def_en: A standard for substation automation, including fast GOOSE messages and MMS.
+  related: [ied, industroyer]
+- id: opc-ua
+  en: OPC Unified Architecture
+  abbr: OPC UA
+  ar: بروتوكول OPC UA
+  def_ar: معيار حديث لتبادل البيانات الصناعية بين الأنظمة من شركات مختلفة. على عكس أغلب البروتوكولات القديمة، فيه تشفير وتوقيع وتحقق من الهوية، لكنها لا تعمل إلا إذا فُعّلت. منفذه المعتاد 4840.
+  example_ar: نظام إدارة الإنتاج MES يقرأ عدد القطع المصنّعة من خادم OPC UA في الخط مع تفعيل وضع التوقيع والتشفير.
+  def_en: A modern, platform-independent industrial data exchange standard with built-in security options.
+  related: [opc-server, opc-classic, pipedream]
+- id: opc-classic
+  en: OPC Classic (OPC DA)
+  ar: بروتوكول OPC الكلاسيكي
+  def_ar: النسخة القديمة من OPC، تعتمد على تقنية DCOM في Windows. يصعب تمريرها عبر الجدران النارية لأنها تفتح منافذ متغيرة، ولذلك كثيرًا ما تُترك الشبكة مفتوحة بسببها.
+  example_ar: فريق يفتح نطاقًا واسعًا من المنافذ في الجدار الناري ليعمل خادم OPC DA، فيصبح الجدار شبه بلا فائدة.
+  def_en: The older, DCOM-based OPC specifications, hard to secure through firewalls.
+  related: [opc-ua, opc-server, firewall]
+- id: profinet
+  en: PROFINET
+  ar: بروتوكول بروفينت
+  def_ar: بروتوكول إيثرنت صناعي سريع منتشر مع أجهزة سيمنس، يربط وحدات PLC بالأجهزة الميدانية في الوقت الحقيقي. بعض رسائله تعمل مباشرة على الطبقة الثانية دون عناوين IP.
+  example_ar: خط تعبئة سريع يتحكم في محركاته عبر PROFINET بدورة أقل من ملي ثانية.
+  def_en: An industrial Ethernet protocol, common with Siemens equipment, for real-time I/O.
+  related: [profibus, s7comm]
+- id: profibus
+  en: PROFIBUS
+  ar: بروتوكول بروفيباص
+  def_ar: ناقل تسلسلي ميداني قديم لربط وحدات التحكم بالأجهزة الميدانية، ما زال موجودًا في كثير من المصانع.
+  example_ar: كابل PROFIBUS بنفسجي اللون يمر على عدة محركات في خط إنتاج قديم.
+  def_en: A serial fieldbus for connecting controllers to field devices.
+  related: [profinet, fieldbus]
+- id: ethernet-ip
+  en: EtherNet/IP and CIP
+  ar: بروتوكول EtherNet/IP
+  def_ar: بروتوكول إيثرنت صناعي يحمل رسائل CIP، منتشر مع أجهزة روكويل أوتوميشن. يعمل على TCP منفذ 44818 للأوامر وUDP منفذ 2222 للبيانات الدورية.
+  example_ar: برنامج Studio 5000 يحمّل منطق التحكم إلى PLC من نوع ControlLogix عبر EtherNet/IP.
+  def_en: An industrial Ethernet protocol carrying CIP, common with Rockwell Automation devices.
+  related: [industrial-protocol, plc]
+- id: s7comm
+  en: S7comm
+  ar: بروتوكول S7
+  def_ar: البروتوكول الخاص بوحدات سيمنس S7، ويعمل على TCP منفذ 102. تستخدمه برامج الهندسة لقراءة وتحميل منطق التحكم، وكانت نسخه القديمة بلا حماية.
+  example_ar: ظهور اتصال S7 من جهاز مكتبي إلى PLC في غير وقت الصيانة يستحق التحقيق.
+  def_en: Siemens' protocol for S7 PLCs over TCP port 102, used for programming and data access.
+  related: [stuxnet, plc, profinet]
+- id: bacnet
+  en: BACnet
+  ar: بروتوكول BACnet
+  def_ar: بروتوكول أنظمة إدارة المباني، مثل التكييف والإنارة والمصاعد، ويعمل غالبًا على UDP منفذ 47808. يُنسى في التقييمات مع أن تعطله قد يوقف تبريد غرفة الخوادم.
+  example_ar: نظام إدارة المبنى في مستشفى يتحكم في التكييف ووحدات مناولة الهواء عبر BACnet.
+  def_en: The building automation protocol for HVAC, lighting and similar systems.
+  related: [industrial-protocol]
+- id: mqtt
+  en: MQTT
+  ar: بروتوكول MQTT
+  def_ar: بروتوكول خفيف يعمل بنظام النشر والاشتراك، شائع في إنترنت الأشياء الصناعي لإرسال القراءات إلى السحابة. منفذه 1883 بلا تشفير و8883 مع التشفير.
+  example_ar: حساسات في مزرعة طاقة شمسية تنشر قراءاتها إلى وسيط MQTT، ويشترك فيها نظام المراقبة.
+  def_en: A lightweight publish/subscribe messaging protocol widely used in IIoT.
+  related: [iiot]
+- id: hart
+  en: HART
+  ar: بروتوكول HART
+  def_ar: بروتوكول يضيف بيانات رقمية فوق إشارة 4 إلى 20 ملي أمبير التناظرية، فيمكن قراءة معلومات إضافية من الحساس وضبطه. له نسخة لاسلكية WirelessHART.
+  example_ar: الفني يوصل جهاز ضبط HART بحساس الضغط ليغيّر نطاق القياس دون فك الحساس.
+  def_en: A protocol that overlays digital data on 4-20 mA analog signals.
+  related: [field-devices]
+- id: fieldbus
+  en: Fieldbus
+  ar: الناقل الميداني
+  def_ar: اسم عام لشبكات تربط وحدات التحكم بالأجهزة الميدانية بكابل واحد مشترك بدل كابل لكل جهاز، مثل PROFIBUS وFoundation Fieldbus.
+  example_ar: بدل 40 كابلًا منفصلًا، يربط ناقل ميداني واحد 40 حساسًا بوحدة التحكم.
+  def_en: A family of networks connecting controllers to field devices over shared cabling.
+  related: [profibus, field-devices]

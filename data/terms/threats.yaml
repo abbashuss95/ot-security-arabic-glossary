@@ -1,0 +1,177 @@
+# Threats and attacks
+- id: activity-group
+  en: Activity Group (Threat Group)
+  ar: المجموعات النشطة
+  ar_alt: [مجموعات التهديد]
+  nca: true
+  def_ar: مجموعة مهاجمين يُتابَع نشاطها عبر الزمن من خلال أساليبها وأهدافها وأدواتها، دون الجزم دائمًا بمن وراءها. شركات أمن OT تعطيها أسماء وتنشر تقارير عنها.
+  example_ar: تقرير سنوي يذكر أن مجموعة نشطة معينة استهدفت قطاع الكهرباء في الشرق الأوسط باستخدام رسائل تصيّد.
+  def_en: A tracked cluster of adversary activity defined by behavior, targets and tools.
+  related: [ttps, threat-intelligence, mitre-attack-ics]
+- id: ttps
+  en: Tactics, Techniques and Procedures
+  abbr: TTPs
+  ar: الخطط والأساليب والإجراءات
+  nca: true
+  def_ar: وصف لطريقة عمل المهاجم، فالخطة هي هدفه في مرحلة ما، والأسلوب هو كيف يحققه، والإجراء هو الخطوات الدقيقة. معرفتها تساعد على الكشف حتى لو غيّر المهاجم أدواته.
+  example_ar: الخطة "منع الاستجابة"، والأسلوب "تعطيل الإنذارات"، والإجراء "تعديل حدود الإنذار في HMI".
+  def_en: How an adversary operates, from high-level goals to exact steps.
+  related: [mitre-attack-ics, activity-group]
+- id: mitre-attack-ics
+  en: MITRE ATT&CK for ICS
+  ar: إطار MITRE ATT&CK لأنظمة التحكم الصناعي
+  def_ar: قاعدة معرفة مجانية تصنّف أساليب المهاجمين في أنظمة التحكم الصناعي إلى تكتيكات مثل "تعطيل وظيفة الاستجابة" و"إضعاف التحكم في العملية"، مع أمثلة من هجمات حقيقية.
+  example_ar: يربط فريق الكشف كل قاعدة تنبيه بأسلوب في ATT&CK for ICS ليعرف ما الذي يغطيه وما الذي ينقصه.
+  def_en: A free knowledge base of adversary tactics and techniques against ICS.
+  related: [ttps, ics-kill-chain, detection-rule]
+- id: ics-kill-chain
+  en: ICS Cyber Kill Chain
+  ar: سلسلة الهجوم السيبراني على أنظمة التحكم الصناعي
+  def_ar: نموذج نشرته SANS عام 2015 يقسم الهجوم على ICS إلى مرحلتين، الأولى اختراق شبكة IT والوصول إلى OT، والثانية تطوير الهجوم واختباره وتنفيذه على العملية. كل مرحلة فرصة للكشف قبل الضرر.
+  example_ar: كشف استطلاع غريب على شبكة OT في المرحلة الأولى يعطي الفريق وقتًا قبل أن يصل المهاجم إلى التنفيذ.
+  def_en: A two-stage model of ICS attacks, from IT intrusion to attack on the process.
+  related: [mitre-attack-ics, lateral-movement]
+- id: ransomware
+  en: Ransomware
+  ar: برامج الفدية
+  starter: true
+  def_ar: برنامج خبيث يشفّر الملفات أو يعطل الأجهزة ويطلب مالًا مقابل إعادتها. أكثر ما يصيب OT اليوم، وغالبًا يبدأ في IT ويصل إلى شاشات HMI والخوادم التي تعمل على Windows.
+  example_ar: في 2021 أصابت برامج الفدية شبكة IT لشركة خط أنابيب أمريكية كبيرة، فأوقفت الشركة الخط احتياطيًا لأيام.
+  def_en: Malware that encrypts or disables systems and demands payment; the most common OT-impacting threat.
+  related: [backup, network-segmentation, application-allowlisting, it-ot-convergence]
+- id: stuxnet
+  en: Stuxnet
+  ar: ستوكسنت
+  def_ar: أول سلاح سيبراني معروف يدمر معدات فيزيائية، اكتُشف عام 2010. استهدف وحدات سيمنس في منشأة تخصيب، فغيّر سرعة أجهزة الطرد المركزي وأظهر للمشغّلين قراءات طبيعية مزيفة.
+  example_ar: درس ستوكسنت أن الشبكة "المعزولة" يمكن الوصول إليها بذاكرة USB، وأن الشاشة قد تكذب.
+  def_en: Malware discovered in 2010 that sabotaged centrifuges via Siemens PLCs while faking normal readings.
+  related: [air-gap, removable-media, integrity, s7comm, vfd]
+- id: triton
+  en: TRITON / TRISIS
+  ar: تريتون (TRISIS)
+  def_ar: برنامج خبيث اكتُشف عام 2017 في منشأة بتروكيماويات في المملكة، استهدف وحدات نظام السلامة Triconex. هو أول هجوم معروف على نظام السلامة نفسه، وتسبب خطأ فيه بإيقاف آمن للوحدة كشفه قبل أن يحقق هدفه.
+  example_ar: بعد TRITON صار مفتاح وضع البرمجة في وحدات السلامة يُبقى على وضع التشغيل ويُراقب.
+  def_en: Malware found in 2017 at a Saudi petrochemical facility that targeted Triconex safety controllers.
+  related: [sis, safety, engineering-workstation]
+- id: shamoon
+  en: Shamoon
+  ar: شمعون
+  def_ar: برنامج خبيث يمسح الأقراص، ضرب أرامكو السعودية عام 2012 فعطّل عشرات الآلاف من الأجهزة في شبكة IT، وعاد بنسخ جديدة في 2016 و2018 ضد جهات في المنطقة.
+  example_ar: شمعون مثال على أن هجومًا على IT وحده قد يشلّ أعمال شركة طاقة كبيرة حتى لو لم يلمس التحكم.
+  def_en: Disk-wiping malware that hit Saudi Aramco's IT network in 2012, with later variants in 2016 and 2018.
+  related: [wiper, backup, it-ot-convergence]
+- id: wiper
+  en: Wiper Malware
+  ar: برامج المسح
+  def_ar: برنامج خبيث هدفه تدمير البيانات أو الأنظمة لا طلب المال، فيمسح الأقراص أو البرنامج الثابت. الاستعادة منه تعتمد كليًا على النسخ الاحتياطية.
+  example_ar: في هجوم أوكرانيا 2015 استُخدم برنامج KillDisk لمسح الأجهزة وإبطاء الاستعادة.
+  def_en: Malware designed to destroy data or systems rather than extort.
+  related: [shamoon, blackenergy, backup]
+- id: blackenergy
+  en: Ukraine 2015 grid attack (BlackEnergy 3)
+  ar: هجوم شبكة الكهرباء الأوكرانية 2015
+  def_ar: في ديسمبر 2015 دخل مهاجمون إلى أنظمة SCADA لثلاث شركات توزيع كهرباء، وفتحوا القواطع عن بعد من شاشات HMI، فانقطعت الكهرباء عن نحو 225 ألف مشترك لساعات. بدأ الهجوم برسائل تصيّد تحمل BlackEnergy 3.
+  example_ar: المشغّلون رأوا مؤشر الفأرة يتحرك وحده على الشاشة ويفصل المحطات واحدة تلو الأخرى.
+  def_en: The December 2015 attack that cut power to about 225,000 customers in Ukraine.
+  related: [phishing, remote-access, wiper, firmware]
+- id: industroyer
+  en: Industroyer / CrashOverride
+  ar: إندستروير (CrashOverride)
+  def_ar: برنامج خبيث قطع الكهرباء عن جزء من كييف في ديسمبر 2016، وهو أول برنامج معروف يتكلم بروتوكولات الكهرباء مباشرة مثل IEC 104 وIEC 61850 لفتح القواطع. ظهرت نسخة ثانية منه عام 2022.
+  example_ar: لأنه يرسل أوامر صحيحة بالبروتوكول، لا تكشفه إلا مراقبة تفهم البروتوكول وتعرف من يحق له إرسال الأوامر.
+  def_en: Malware that caused a 2016 Kyiv outage by speaking power-grid protocols directly; a second version appeared in 2022.
+  related: [iec-104, iec-61850, deep-packet-inspection]
+- id: pipedream
+  en: PIPEDREAM / INCONTROLLER
+  ar: بايبدريم (INCONTROLLER)
+  def_ar: مجموعة أدوات هجومية كُشفت عام 2022 قبل استخدامها، صُممت للتعامل مع وحدات PLC من شنايدر وأومرون وخوادم OPC UA. خطورتها أنها قابلة للاستخدام في مصانع كثيرة لا في هدف واحد.
+  example_ar: بعد كشفها، راجعت مصانع كثيرة من يستطيع الوصول إلى وحدات التحكم عبر الشبكة وأغلقت المنافذ غير الضرورية.
+  def_en: A modular ICS attack toolkit disclosed in 2022 before use, targeting Schneider and Omron PLCs and OPC UA.
+  related: [opc-ua, plc, mitre-attack-ics]
+- id: frostygoop
+  en: FrostyGoop
+  ar: فروستي غوب
+  def_ar: برنامج خبيث يستخدم بروتوكول Modbus مباشرة، وأوقف التدفئة عن مئات المباني في مدينة لفيف الأوكرانية في يناير 2024 في عز الشتاء.
+  example_ar: يذكّر بأن أجهزة Modbus المكشوفة على الإنترنت يمكن التحكم فيها بأوامر بسيطة.
+  def_en: Malware that used Modbus TCP to disrupt heating in Lviv, Ukraine, in January 2024.
+  related: [modbus, internet-exposure]
+- id: phishing
+  en: Phishing
+  ar: التصيّد الاحتيالي
+  def_ar: رسالة خادعة تدفع الشخص إلى فتح مرفق أو رابط أو إدخال كلمة مروره. هي البداية المعتادة لهجمات كثيرة على OT، لأنها توصل المهاجم إلى شبكة الشركة أولًا.
+  example_ar: رسالة باسم "قسم الموارد البشرية" تحمل ملف Excel خبيثًا يفتح للمهاجم بابًا إلى جهاز الموظف.
+  def_en: Deceptive messages that trick people into opening attachments, clicking links or entering credentials.
+  related: [blackenergy, ics-kill-chain]
+- id: supply-chain-attack
+  en: Supply Chain Attack
+  ar: هجوم سلسلة الإمداد
+  def_ar: الوصول إلى الهدف عن طريق طرف يثق به، مثل مورد أو مقاول أو تحديث برنامج. في OT للموردين صلاحيات واسعة، فاختراق مورد قد يفتح أبواب عشرات المواقع.
+  example_ar: حساب الدعم عن بعد لمورد يخدم 30 محطة يُسرق، فيصل المهاجم إلى المحطات كلها.
+  def_en: Reaching a target through a trusted third party such as a vendor, contractor or software update.
+  related: [remote-access, jump-host]
+- id: insider-threat
+  en: Insider Threat
+  ar: التهديد الداخلي
+  def_ar: خطر يأتي من شخص لديه صلاحية مشروعة، مثل موظف أو مقاول، سواء عن قصد أو بالخطأ. أغلب حوادث OT الداخلية أخطاء لا أعمال تخريب.
+  example_ar: فني يوصل حاسوبه الشخصي بشبكة التحكم لشحن هاتفه، فينقل إليها فيروسًا دون أن يعلم.
+  def_en: Risk from people with legitimate access, whether malicious or accidental.
+  related: [least-privilege, uba]
+- id: unauthorized-logic-change
+  en: Unauthorized Logic Change
+  ar: تعديل منطق التحكم دون تصريح
+  def_ar: تحميل منطق تحكم أو تغيير إعداد في وحدة PLC خارج إجراء إدارة التغيير، سواء بهجوم أو بخطأ. من أخطر الأحداث في OT لأنه يغيّر سلوك العملية مباشرة.
+  example_ar: حساس المراقبة ينبّه إلى أمر "تحميل برنامج" إلى PLC الساعة الثانية فجرًا دون طلب تغيير مفتوح.
+  def_en: A controller logic or configuration change made outside change management.
+  related: [control-logic, change-management, engineering-workstation, baseline]
+- id: lateral-movement
+  en: Lateral Movement
+  ar: التنقل الجانبي
+  def_ar: انتقال المهاجم من الجهاز الذي اخترقه أولًا إلى أجهزة أخرى داخل الشبكة، حتى يصل إلى هدفه. التقسيم والمراقبة يصعّبانه ويكشفانه.
+  example_ar: المهاجم دخل جهاز موظف، ثم استخدم كلمة مرور محفوظة للوصول إلى خادم في المنطقة المحايدة، ومنه حاول الوصول إلى HMI.
+  def_en: An attacker moving from the first compromised system to others inside the network.
+  related: [network-segmentation, ot-nsm, ics-kill-chain]
+- id: living-off-the-land
+  en: Living off the Land
+  abbr: LotL
+  ar: الاستخدام الخبيث للأدوات الموجودة
+  def_ar: أن يستخدم المهاجم برامج موجودة أصلًا في النظام، مثل أدوات Windows أو برنامج الهندسة نفسه، بدل جلب برامج خبيثة، فيصعب تمييزه عن العمل الطبيعي.
+  example_ar: مهاجم يستخدم برنامج الهندسة الأصلي على محطة العمل لتحميل منطق معدّل، فلا يجد مضاد الفيروسات شيئًا غريبًا.
+  def_en: Using legitimate tools already present on systems to avoid detection.
+  related: [engineering-workstation, baseline, uba]
+- id: mitm
+  en: Man-in-the-Middle (Adversary-in-the-Middle)
+  abbr: MitM
+  ar: هجوم الوسيط
+  def_ar: أن يضع المهاجم نفسه بين جهازين يتخاطبان، فيقرأ الرسائل أو يغيّرها. سهل في OT لأن أغلب البروتوكولات بلا تشفير ولا تحقق.
+  example_ar: مهاجم بين HMI وPLC يغيّر قراءة الضغط في الطريق، فيرى المشغّل رقمًا طبيعيًا والضغط في الحقيقة مرتفع.
+  def_en: An attacker intercepting and possibly altering traffic between two devices.
+  related: [industrial-protocol, integrity, replay-attack]
+- id: replay-attack
+  en: Replay Attack
+  ar: هجوم إعادة الإرسال
+  def_ar: تسجيل رسالة صحيحة على الشبكة ثم إعادة إرسالها لاحقًا لتنفيذ نفس الأمر. ينجح مع البروتوكولات التي لا تتحقق من الوقت أو الهوية.
+  example_ar: مهاجم يسجل أمر "افتح البوابة" ويعيده متى شاء.
+  def_en: Capturing a valid message and resending it later to repeat its effect.
+  related: [mitm, industrial-protocol]
+- id: dos
+  en: Denial of Service
+  abbr: DoS
+  ar: حجب الخدمة
+  def_ar: إيقاف النظام أو إبطاؤه حتى لا يؤدي عمله، بإغراقه برسائل أو استغلال خلل. أجهزة OT القديمة قد تتوقف من مجرد مسح شبكي بسيط.
+  example_ar: وحدة PLC قديمة تتوقف عن العمل عندما يمسحها برنامج فحص شبكة عادي بسرعة عالية.
+  def_en: Making a system unavailable by overwhelming it or exploiting a flaw.
+  related: [availability, active-scanning]
+- id: zero-day
+  en: Zero-Day Vulnerability
+  ar: ثغرة يوم الصفر
+  def_ar: ثغرة لا يعرفها المصنّع بعد ولا يوجد لها تحديث. نادرة ومكلفة، لكن أغلب هجمات OT لا تحتاجها لأن الأنظمة مفتوحة أصلًا.
+  example_ar: ستوكسنت استخدم عدة ثغرات يوم صفر في Windows.
+  def_en: A vulnerability unknown to the vendor, with no patch available.
+  related: [vulnerability-management, stuxnet]
+- id: internet-exposure
+  en: Internet-Exposed OT
+  ar: أنظمة تشغيلية مكشوفة على الإنترنت
+  def_ar: أجهزة تحكم أو شاشات HMI يمكن الوصول إليها مباشرة من الإنترنت، وتجدها محركات بحث متخصصة خلال دقائق. من أسهل الأبواب للمهاجمين.
+  example_ar: شاشة HMI لمحطة مياه صغيرة تفتح من الإنترنت بكلمة مرور افتراضية.
+  def_en: Control devices or HMIs reachable directly from the internet.
+  related: [remote-access, frostygoop, firewall]

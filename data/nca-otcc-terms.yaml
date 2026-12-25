@@ -1,0 +1,42 @@
+# The 34 terms in Appendix A "Terms and Definitions" (ملحق أ: مصطلحات وتعريفات, table 3)
+# of the NCA's Operational Technology Cybersecurity Controls, OTCC-1:2022, Arabic edition.
+# Only the Arabic names and their English equivalents are transcribed here; the NCA's
+# definitions are not copied. Every glossary term marked `nca: true` must use one of
+# these Arabic names exactly, and every name here must be used once (tests check this).
+source: "National Cybersecurity Authority, OTCC-1:2022, Appendix A, Table 3"
+checked: "2026-12-25"
+terms:
+  - {ar: "التحكم في الوصول/الدخول", en: "Access Control"}
+  - {ar: "المجموعات النشطة", en: "Activity Groups"}
+  - {ar: "القائمة المحددة من التطبيقات", en: "Applications Whitelisting"}
+  - {ar: "التوافر", en: "Availability"}
+  - {ar: "الضوابط البديلة", en: "Alternative Controls"}
+  - {ar: "نقاط اتصال محددة", en: "Choke Point"}
+  - {ar: "خطة التواصل", en: "Communication Plan"}
+  - {ar: "السرية", en: "Confidentiality"}
+  - {ar: "الآثار المترتبة", en: "Consequence"}
+  - {ar: "الإجراءات المضادة", en: "Countermeasure"}
+  - {ar: "درجة الحساسية", en: "Criticality"}
+  - {ar: "الأنظمة الحساسة", en: "Critical Systems"}
+  - {ar: "الدفاع الأمني متعدد المراحل", en: "Defense in Depth"}
+  - {ar: "المنطقة المحايدة", en: "Demilitarized Zone"}
+  - {ar: "اختبار قبول المصنع", en: "Factory Acceptance Test"}
+  - {ar: "التأثير", en: "Impact"}
+  - {ar: "أنظمة التحكم الصناعي", en: "Industrial Control Systems"}
+  - {ar: "إنترنت الأشياء الصناعي", en: "Industrial Internet of Things"}
+  - {ar: "تقنية المعلومات", en: "Information Technology"}
+  - {ar: "سلامة المعلومة", en: "Integrity"}
+  - {ar: "نقاط الوصول عن بعد", en: "Jump Hosts"}
+  - {ar: "تقسيم الشبكة", en: "Network Segmentation"}
+  - {ar: "فصل الشبكة", en: "Network Segregation"}
+  - {ar: "التقنية التشغيلية", en: "Operational Technology"}
+  - {ar: "تحليل مخاطر العمليات", en: "Process Hazard Analysis"}
+  - {ar: "مصفوفة توزيع المسؤوليات", en: "RACI Matrix"}
+  - {ar: "التحكم في الوصول بناءً على الأدوار", en: "Role-Based Access Control"}
+  - {ar: "مبدأ الأمن من خلال التصميم", en: "Secure by Design"}
+  - {ar: "اختبار قبول الموقع", en: "Site Acceptance Test"}
+  - {ar: "مراجعة الشفرة المصدرية", en: "Source Code Review"}
+  - {ar: "تمارين المحاكاة", en: "Tabletop Exercise"}
+  - {ar: "الخطط والأساليب والإجراءات", en: "Tactics, Techniques and Procedures"}
+  - {ar: "تحليل سلوكيات المستخدم", en: "User Behavior Analytics"}
+  - {ar: "المنطقة", en: "Zone"}

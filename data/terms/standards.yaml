@@ -1,0 +1,240 @@
+# Standards and governance
+- id: otcc
+  en: Operational Technology Cybersecurity Controls (OTCC-1:2022)
+  abbr: OTCC
+  ar: ضوابط الأمن السيبراني للأنظمة التشغيلية
+  starter: true
+  def_ar: ضوابط أصدرتها الهيئة الوطنية للأمن السيبراني عام 2022 للجهات التي تشغّل أنظمة تشغيلية في المملكة، وهي امتداد للضوابط الأساسية ECC. تصنّف المرافق إلى ثلاثة مستويات، والمستوى الأول هو الأعلى حساسية وتنطبق عليه كل الضوابط.
+  example_ar: شركة مياه تقيّم نفسها على OTCC، فتجد أنها تحتاج سجل أصول كاملًا وتقسيمًا للشبكة وخطة استجابة خاصة بالأنظمة التشغيلية.
+  def_en: The Saudi NCA's OT cybersecurity controls (2022), an extension of the ECC, scaled by facility level.
+  related: [ecc, nca, iec-62443, critical-systems, otcc-facility-level]
+  refs: ["NCA OTCC-1:2022"]
+- id: otcc-facility-level
+  en: OTCC Facility Levels
+  ar: مستويات المرافق في ضوابط OTCC
+  def_ar: تقسيم في ضوابط الأمن السيبراني للأنظمة التشغيلية يضع كل مرفق في مستوى من ثلاثة حسب أثر تعطله. المستوى الأول هو الأعلى حساسية، والمستويات تراكمية، فمرفق المستوى الأول يطبّق كل ما يطبّقه المستويان الثاني والثالث وزيادة.
+  example_ar: حسب أداة التقييم الصادرة عن الهيئة، ينطبق على مرفق من المستوى الثالث 77 ضابطًا وضابطًا فرعيًا، وعلى مرفق من المستوى الأول 169.
+  def_en: The three OTCC facility levels; Level 1 is the most critical and levels are cumulative.
+  related: [otcc, criticality, critical-systems]
+  refs: ["NCA OTCC-1:2022 Assessment and Compliance Tool"]
+- id: ecc
+  en: Essential Cybersecurity Controls (ECC)
+  abbr: ECC
+  ar: الضوابط الأساسية للأمن السيبراني
+  def_ar: الحد الأدنى من ضوابط الأمن السيبراني الذي تطلبه الهيئة الوطنية للأمن السيبراني من الجهات الوطنية، وآخر إصدار منه ECC-2:2024. ضوابط OTCC تُبنى عليه ولا تحل محله.
+  example_ar: الجهة تطبّق ECC على أنظمتها كلها، ثم تضيف ضوابط OTCC على أنظمة المصنع.
+  def_en: The NCA's baseline cybersecurity controls for national entities; OTCC builds on them.
+  related: [otcc, nca]
+  refs: ["NCA ECC-2:2024"]
+- id: nca
+  en: National Cybersecurity Authority (NCA)
+  abbr: NCA
+  ar: الهيئة الوطنية للأمن السيبراني
+  def_ar: الجهة المختصة بالأمن السيبراني في المملكة العربية السعودية، وتصدر الضوابط والسياسات والأطر الوطنية مثل ECC وOTCC، ويُبلَّغ إليها عن الحوادث السيبرانية.
+  example_ar: عند وقوع حادث سيبراني في جهة خاضعة للضوابط، تبلّغ الجهة الهيئة الوطنية للأمن السيبراني حسب متطلباتها.
+  def_en: Saudi Arabia's national cybersecurity authority, which issues the ECC and OTCC.
+  related: [otcc, ecc, incident-response]
+- id: iec-62443
+  en: ISA/IEC 62443
+  ar: سلسلة معايير IEC 62443
+  starter: true
+  def_ar: أشهر سلسلة معايير دولية لأمن أنظمة التحكم الصناعي، تغطي مسؤوليات مالك الموقع ومقدم الخدمة ومصنّع الأجهزة. من أهم أجزائها 3-2 لتقييم المخاطر والمناطق، و3-3 لمتطلبات النظام، و4-2 لمتطلبات المكوّنات، و2-4 لمقدمي الخدمات.
+  example_ar: عقد بناء مصنع جديد يشترط أن يحقق النظام المستوى SL 2 حسب IEC 62443-3-3.
+  def_en: The main international series of standards for industrial automation and control systems security.
+  related: [zone, conduit, security-level, foundational-requirements, otcc, nist-800-82]
+  refs: ["IEC 62443-2-1", "IEC 62443-2-4", "IEC 62443-3-2", "IEC 62443-3-3", "IEC 62443-4-1", "IEC 62443-4-2"]
+- id: security-level
+  en: Security Level (SL-T, SL-A, SL-C)
+  abbr: SL
+  ar: مستوى الأمن
+  def_ar: "مقياس في IEC 62443 من 1 إلى 4 لمدى قوة المهاجم الذي يجب أن تصمد أمامه المنطقة. المستوى 1 ضد الأخطاء والعابثين، و4 ضد مهاجمين بموارد كبيرة. وله ثلاثة أوجه: المستهدف SL-T، والمحقَّق فعلًا SL-A، وقدرة المكوّن SL-C."
+  example_ar: يحدد تقييم المخاطر أن منطقة التحكم في المحطة تحتاج SL-T 3، لكن الفحص يبين أنها الآن SL-A 1، والفرق هو خطة العمل.
+  def_en: An IEC 62443 measure (1-4) of the attacker strength a zone must resist; target, achieved and capability.
+  related: [zone, iec-62443, risk-assessment]
+- id: foundational-requirements
+  en: Foundational Requirements (FR 1-7)
+  abbr: FR
+  ar: المتطلبات الأساسية السبعة
+  def_ar: "سبعة محاور في IEC 62443 تُبنى عليها كل المتطلبات: التعريف والتحقق من الهوية، والتحكم في الاستخدام، وسلامة النظام، وسرية البيانات، وتقييد تدفق البيانات، والاستجابة في الوقت المناسب للأحداث، وتوافر الموارد."
+  example_ar: عند تقييم مورد، يسأل الفريق عن كل محور من السبعة، مثل "هل يدعم النظام حسابات فردية؟" تحت المحور الأول.
+  def_en: The seven IEC 62443 requirement groups, from identification and authentication to resource availability.
+  related: [iec-62443, security-level]
+- id: nist-800-82
+  en: NIST SP 800-82
+  ar: دليل NIST SP 800-82
+  def_ar: دليل أمريكي مجاني من المعهد الوطني للمعايير والتقنية يشرح أمن الأنظمة التشغيلية بالتفصيل، وآخر مراجعة منه Rev. 3 عام 2023. مرجع ممتاز للتعلم.
+  example_ar: فريق جديد في أمن OT يبدأ بقراءة فصول العمارة والمخاطر في NIST SP 800-82.
+  def_en: The NIST guide to OT security; revision 3 was published in 2023.
+  related: [iec-62443, purdue-model]
+  refs: ["NIST SP 800-82 Rev. 3"]
+- id: five-critical-controls
+  en: Five ICS Cybersecurity Critical Controls
+  ar: الضوابط الخمسة الحرجة لأمن أنظمة التحكم الصناعي
+  def_ar: "قائمة نشرتها SANS عام 2022 بخمس خطوات تعطي أكبر أثر: خطة استجابة خاصة بأنظمة التحكم، وعمارة شبكة قابلة للدفاع، ورؤية ومراقبة لشبكة OT، ووصول آمن عن بعد، وإدارة الثغرات حسب المخاطر."
+  example_ar: جهة لا تعرف من أين تبدأ تستخدم الضوابط الخمسة كخطة للسنة الأولى.
+  def_en: SANS's five highest-impact ICS controls (2022).
+  related: [incident-response, network-segmentation, ot-nsm, remote-access, vulnerability-management]
+- id: risk-assessment
+  en: Risk Assessment
+  ar: تقييم المخاطر
+  starter: true
+  def_ar: تحديد ما الذي قد يحدث، وما احتماله، وما أثره، ثم ترتيب الأولويات. في OT يركّز التقييم على الآثار الفيزيائية والسلامة، ويحدد IEC 62443-3-2 خطواته للمناطق والقنوات.
+  example_ar: يكتشف التقييم أن أكبر خطر ليس ثغرة في جهاز، بل حساب مورد مشترك يدخل به الجميع عن بعد.
+  def_en: Identifying what could happen, its likelihood and impact, and prioritizing treatment.
+  related: [consequence, impact, security-level, pha, cce]
+- id: pha
+  en: Process Hazard Analysis
+  abbr: PHA
+  ar: تحليل مخاطر العمليات
+  nca: true
+  def_ar: دراسة هندسية تبحث في ما قد يسبب حادثًا خطرًا في العملية، مثل انفجار أو تسرب، وما الحمايات الموجودة. من أشهر طرقها HAZOP، ونتائجها مفيدة جدًا لفريق الأمن السيبراني.
+  example_ar: دراسة HAZOP تقول إن فشل صمام التبريد قد يرفع الحرارة إلى حد خطر، فيعرف فريق الأمن أن الوحدة التي تتحكم فيه شديدة الحساسية.
+  def_en: An engineering study of what could cause a dangerous process incident and which safeguards exist.
+  related: [safety, sis, risk-assessment, cce]
+- id: cce
+  en: Consequence-driven Cyber-informed Engineering
+  abbr: CCE
+  ar: الهندسة المبنية على الآثار والمراعية للأمن السيبراني
+  def_ar: منهجية من مختبر إيداهو الوطني الأمريكي تبدأ بسؤال "ما أسوأ ما يمكن أن يحدث؟"، ثم تبحث كيف يمكن لمهاجم أن يسببه، وتصمم حلولًا هندسية تمنعه حتى لو اختُرقت الأنظمة.
+  example_ar: بدل الاعتماد على البرنامج فقط، تضيف المحطة صمام أمان ميكانيكيًا يفتح عند ضغط معين مهما قالت وحدة التحكم.
+  def_en: An Idaho National Laboratory methodology that starts from worst-case consequences.
+  related: [consequence, pha, risk-assessment]
+- id: alternative-controls
+  en: Alternative (Compensating) Controls
+  ar: الضوابط البديلة
+  ar_alt: [الضوابط التعويضية]
+  nca: true
+  def_ar: ضوابط تُطبَّق بدل ضابط لا يمكن تطبيقه، لتقليل المخاطر نفسها بطريقة أخرى. شائعة في OT لأن كثيرًا من الأجهزة لا تقبل التحديث أو برامج الحماية.
+  example_ar: جهاز HMI قديم لا يقبل مضاد فيروسات، فيُعزل في منطقة خاصة، وتُفعَّل عليه قائمة التطبيقات المسموحة، وتُراقَب حركته.
+  def_en: Controls applied instead of a required control that cannot be implemented, to reduce the same risk.
+  related: [legacy-system, application-allowlisting, network-segmentation]
+- id: countermeasure
+  en: Countermeasure
+  ar: الإجراءات المضادة
+  nca: true
+  def_ar: أي إجراء أو جهاز أو إعداد يقلل خطرًا معينًا، مثل جدار ناري أو تدريب أو تغيير في الإجراءات.
+  example_ar: لمواجهة خطر ذاكرات USB المصابة، اختار الموقع محطة فحص للوسائط قبل إدخالها إلى غرفة التحكم.
+  def_en: An action, device or procedure that reduces a specific risk.
+  related: [alternative-controls, risk-assessment]
+- id: defense-in-depth
+  en: Defense in Depth
+  ar: الدفاع الأمني متعدد المراحل
+  ar_alt: [الدفاع في العمق]
+  nca: true
+  starter: true
+  def_ar: بناء طبقات حماية متعددة بحيث لو فشلت طبقة توقف المهاجمَ طبقةٌ أخرى، مثل الجدار الناري ثم التقسيم ثم التحكم في الوصول ثم المراقبة ثم نظام السلامة.
+  example_ar: مهاجم تجاوز الجدار الخارجي، لكن التقسيم منعه من الوصول إلى وحدات PLC، وحساس المراقبة كشف محاولته.
+  def_en: Layering multiple protections so that if one fails, others still stop or detect the attacker.
+  related: [network-segmentation, firewall, ot-nsm]
+- id: secure-by-design
+  en: Secure by Design
+  ar: مبدأ الأمن من خلال التصميم
+  nca: true
+  def_ar: إدخال الأمن في النظام من أول مرحلة التصميم والشراء، بدل إضافته بعد التشغيل. إضافته لاحقًا في OT صعبة ومكلفة.
+  example_ar: كراسة شروط المشروع الجديد تشترط حسابات فردية وتسجيل أحداث ودعم تحديثات لعشر سنوات من المورد.
+  def_en: Building security into a system from design and procurement rather than adding it later.
+  related: [iec-62443, fat, sat, source-code-review]
+- id: fat
+  en: Factory Acceptance Test
+  abbr: FAT
+  ar: اختبار قبول المصنع
+  nca: true
+  def_ar: اختبار النظام في مصنع المورد قبل شحنه إلى الموقع، للتأكد أنه يعمل كما هو مطلوب. فرصة ممتازة لفحص الإعدادات الأمنية قبل التركيب.
+  example_ar: أثناء FAT يتأكد الفريق أن كل كلمات المرور الافتراضية تغيّرت وأن المنافذ غير المستخدمة مغلقة.
+  def_en: Testing a system at the vendor's facility before shipment.
+  related: [sat, secure-by-design]
+- id: sat
+  en: Site Acceptance Test
+  abbr: SAT
+  ar: اختبار قبول الموقع
+  nca: true
+  def_ar: اختبار النظام بعد تركيبه في الموقع الحقيقي وتوصيله بالعملية، للتأكد أنه يعمل وأن الضوابط الأمنية ما زالت مطبقة.
+  example_ar: في SAT يكتشف الفريق أن المقاول ترك جهاز مودم متصلًا بوحدة التحكم للدعم عن بعد، فيُزال قبل التسليم.
+  def_en: Testing a system after installation at the actual site.
+  related: [fat, secure-by-design]
+- id: source-code-review
+  en: Source Code Review
+  ar: مراجعة الشفرة المصدرية
+  nca: true
+  def_ar: فحص الشفرة البرمجية بحثًا عن ثغرات أو أخطاء أمنية قبل الاستخدام، سواء في برامج مطوّرة داخليًا أو في منطق التحكم.
+  example_ar: قبل تحميل منطق تحكم جديد، يراجعه مهندس ثانٍ ويقارنه بالنسخة السابقة.
+  def_en: Examining source code for security flaws before use.
+  related: [control-logic, secure-by-design]
+- id: raci
+  en: RACI Matrix
+  abbr: RACI
+  ar: مصفوفة توزيع المسؤوليات
+  nca: true
+  def_ar: جدول يحدد لكل مهمة من المسؤول عن التنفيذ (R)، ومن المساءَل عن النتيجة (A)، ومن يُستشار (C)، ومن يُبلَّغ (I). مهم في OT لأن المهام تتوزع بين فرق الأمن والتشغيل والهندسة والموردين.
+  example_ar: في مهمة تحديث خوادم SCADA، فريق OT ينفّذ، ومدير التشغيل مساءَل، والمورد يُستشار، وفريق الأمن يُبلَّغ.
+  def_en: A matrix showing who is Responsible, Accountable, Consulted and Informed for each task.
+  related: [incident-response, communication-plan]
+- id: asset-inventory
+  en: Asset Inventory
+  ar: سجل الأصول
+  ar_alt: [جرد الأصول, حصر الأصول]
+  starter: true
+  def_ar: قائمة محدّثة بكل جهاز وبرنامج في شبكة OT، مع موقعه ونوعه وإصداره ومالكه ومستواه في نموذج بيردو. هو أساس كل ضابط آخر، وأول ما تطلبه أغلب المعايير.
+  example_ar: عند صدور ثغرة في نوع معين من PLC، يبحث الفريق في سجل الأصول فيعرف خلال دقائق أن لديهم 14 جهازًا متأثرًا وأين هي.
+  def_en: An up-to-date list of every OT device and software item with its key details.
+  related: [asset, asset-discovery, vulnerability-management, criticality]
+- id: change-management
+  en: Change Management
+  ar: إدارة التغيير
+  def_ar: إجراء يجعل كل تغيير في أنظمة OT، مثل تعديل منطق أو إعداد أو تحديث، يمر بطلب ومراجعة وموافقة واختبار وتوثيق. يحمي من الأخطاء ويجعل التغيير غير المصرّح به واضحًا.
+  example_ar: المهندس لا يحمّل منطقًا جديدًا إلا بعد موافقة مكتوبة، ويحفظ النسخة القديمة لاحتمال التراجع.
+  def_en: A process requiring every OT change to be requested, reviewed, approved, tested and recorded.
+  related: [unauthorized-logic-change, baseline, backup]
+- id: patch-management
+  en: Patch Management
+  ar: إدارة التحديثات
+  ar_alt: [إدارة الترقيعات]
+  def_ar: تحديد التحديثات الأمنية المطلوبة واختبارها وتثبيتها بطريقة منظمة. في OT لا تُثبّت التحديثات فورًا، بل تُختبر أولًا ويُنتظر موعد صيانة، وقد يوافق المورد عليها أو لا.
+  example_ar: يُختبر تحديث Windows على نسخة تجريبية من HMI لمدة أسبوع، ثم يُثبَّت أثناء الإيقاف الشهري.
+  def_en: Identifying, testing and installing updates in a controlled way; in OT often only in maintenance windows.
+  related: [vulnerability-management, legacy-system, availability]
+- id: vulnerability-management
+  en: Risk-based Vulnerability Management
+  ar: إدارة الثغرات حسب المخاطر
+  def_ar: معرفة الثغرات في أصولك وترتيبها حسب خطرها الحقيقي في موقعك، لا حسب درجتها فقط. ثغرة خطيرة في جهاز معزول قد تنتظر، وثغرة متوسطة في جهاز متصل بالإنترنت لا تنتظر.
+  example_ar: من بين 300 ثغرة في التقرير، يختار الفريق 12 تصيب أجهزة يمكن الوصول إليها من المنطقة المحايدة ويبدأ بها.
+  def_en: Prioritizing vulnerabilities by real risk in your environment, not by score alone.
+  related: [patch-management, asset-inventory, five-critical-controls, zero-day]
+- id: least-privilege
+  en: Least Privilege
+  ar: مبدأ الحد الأدنى من الصلاحيات
+  def_ar: إعطاء كل شخص أو نظام أقل صلاحيات يحتاجها لعمله فقط، فلو سُرق حسابه يكون الضرر محدودًا.
+  example_ar: حساب المورد يصل إلى جهاز واحد فقط في ساعات الصيانة، لا إلى كل الشبكة.
+  def_en: Giving users and systems only the minimum access they need.
+  related: [rbac, access-control]
+- id: application-allowlisting
+  en: Application Allowlisting (Whitelisting)
+  ar: القائمة المحددة من التطبيقات
+  ar_alt: [قائمة التطبيقات المسموحة]
+  nca: true
+  def_ar: السماح فقط بتشغيل البرامج الموجودة في قائمة معتمدة، ومنع كل ما سواها. يناسب أجهزة OT جدًا لأن برامجها ثابتة ولا تتغير كثيرًا.
+  example_ar: محاولة تشغيل برنامج فدية على شاشة HMI تفشل، لأن البرنامج ليس في القائمة المسموحة.
+  def_en: Allowing only approved applications to run and blocking everything else.
+  related: [alternative-controls, ransomware, legacy-system]
+- id: backup
+  en: Backup and Recovery
+  ar: النسخ الاحتياطي والاستعادة
+  def_ar: حفظ نسخ من منطق التحكم والإعدادات وصور الأنظمة، واختبار استعادتها بانتظام. في هجوم فدية، النسخة الاحتياطية السليمة والمعزولة هي ما يعيد المصنع للعمل.
+  example_ar: بعد إصابة خادم SCADA، استعاد الفريق صورة النظام من نسخة غير متصلة بالشبكة خلال ست ساعات.
+  def_en: Keeping and regularly testing copies of logic, configurations and system images.
+  related: [ransomware, incident-response, change-management, resilience]
+- id: removable-media
+  en: Removable Media Control
+  ar: التحكم في الوسائط القابلة للإزالة
+  def_ar: ضوابط لاستخدام ذاكرات USB والأقراص الخارجية في OT، مثل فحصها في محطة مخصصة قبل الاستخدام ومنع الأجهزة غير المعتمدة.
+  example_ar: كل ذاكرة USB يجلبها المورد تُفحص في محطة الفحص عند البوابة قبل دخولها غرفة التحكم.
+  def_en: Controls on the use of USB drives and other removable media in OT.
+  related: [air-gap, stuxnet, countermeasure]
+- id: communication-plan
+  en: Communication Plan
+  ar: خطة التواصل
+  nca: true
+  def_ar: خطة مكتوبة تحدد من يُبلَّغ وبماذا ومتى وكيف أثناء الحادث، داخل الجهة وخارجها، مثل الإدارة والتشغيل والموردين والجهات الرسمية.
+  example_ar: الخطة تقول إن مشرف الوردية يبلّغ قائد الحادث خلال 15 دقيقة، وقائد الحادث يبلّغ الإدارة والجهات المختصة.
+  def_en: A plan defining who is told what, when and how during an incident.
+  related: [incident-response, raci, tabletop-exercise]
