@@ -59,7 +59,6 @@
   en: Conduit
   ar: القناة
   ar_alt: [قناة الاتصال]
-  figure: zones
   def_ar: مسار الاتصال المسموح بين منطقتين، مع الضوابط التي تحميه مثل الجدار الناري وقواعده. في IEC 62443 لا يحق لمنطقتين أن تتصلا إلا عبر قناة معرّفة.
   example_ar: القناة بين منطقة التحكم ومنطقة المؤرّخ تسمح فقط بقراءة البيانات عبر منفذ واحد، وكل شيء آخر ممنوع.
   def_en: A defined communication path between zones, with the controls that protect it (IEC 62443).

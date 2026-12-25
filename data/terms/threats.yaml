@@ -50,7 +50,7 @@
   en: TRITON / TRISIS
   ar: تريتون (TRISIS)
   def_ar: برنامج خبيث اكتُشف عام 2017 في منشأة بتروكيماويات في المملكة، استهدف وحدات نظام السلامة Triconex. هو أول هجوم معروف على نظام السلامة نفسه، وتسبب خطأ فيه بإيقاف آمن للوحدة كشفه قبل أن يحقق هدفه.
-  example_ar: بعد TRITON صار مفتاح وضع البرمجة في وحدات السلامة يُبقى على وضع التشغيل ويُراقب.
+  example_ar: بعد TRITON صارت مواقع كثيرة تُبقي مفتاح وحدات السلامة على وضع التشغيل لا البرمجة، وتراقب أي تغيير فيه.
   def_en: Malware found in 2017 at a Saudi petrochemical facility that targeted Triconex safety controllers.
   related: [sis, safety, engineering-workstation]
 - id: shamoon
