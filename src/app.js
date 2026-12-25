@@ -152,7 +152,7 @@
     if (!document.getElementById(id)) { state.q = ''; q.value = ''; state.cat = 'all'; render(); }
     var target = document.getElementById(id);
     var bar = document.querySelector('.bar');
-    var offset = bar ? bar.getBoundingClientRect().height + 12 : 0;
+    var offset = bar && getComputedStyle(bar).position === 'sticky' ? bar.getBoundingClientRect().height + 12 : 12;
     window.scrollTo(0, target.getBoundingClientRect().top + window.pageYOffset - offset);
     document.querySelectorAll('.card.flash').forEach(function (x) { x.classList.remove('flash'); });
     target.classList.add('flash');
@@ -238,9 +238,25 @@
   $('fc-close').addEventListener('click', function () { $('fc').close(); });
   document.querySelectorAll('input[name=fcside]').forEach(function (r) { r.addEventListener('change', showCard); });
 
+  /* ---------- placeholder that always fits the search box ---------- */
+  var PLACEHOLDERS = [q.getAttribute('placeholder'), 'ابحث بالعربية أو الإنجليزية…', 'ابحث عن مصطلح…', 'ابحث…'];
+  var measure = document.createElement('canvas').getContext('2d');
+  function fitPlaceholder() {
+    var cs = getComputedStyle(q);
+    var room = q.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 4;
+    measure.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    for (var i = 0; i < PLACEHOLDERS.length; i++) {
+      if (measure.measureText(PLACEHOLDERS[i]).width <= room || i === PLACEHOLDERS.length - 1) { q.placeholder = PLACEHOLDERS[i]; return; }
+    }
+  }
+  var fitTimer;
+  window.addEventListener('resize', function () { clearTimeout(fitTimer); fitTimer = setTimeout(fitPlaceholder, 100); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPlaceholder);
+
   /* ---------- start ---------- */
   loadUrl();
   if (new URLSearchParams(location.search).get('print') === '1') renderPrint(); else render();
   if (location.hash.length > 1) jumpTo(decodeURIComponent(location.hash.slice(1)));
+  fitPlaceholder();
   window.__glossaryReady = true;
 })();

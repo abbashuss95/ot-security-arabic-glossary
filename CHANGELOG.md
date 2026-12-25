@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 · 2026-12-25
+
+- Phones: the search box hint is shortened to fit the box, the sort box shows its whole text, and the filter chips wrap instead of scrolling sideways.
+- Tests: the search box, sort box, buttons and chips show their whole text at 320 to 500 px.
+
 ## 1.0.1 · 2026-12-25
 
 - PDF: the header text no longer touches or runs past the right edge; inner padding in print.

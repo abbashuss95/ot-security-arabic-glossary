@@ -159,8 +159,8 @@ await check('mobile width: no sideways scrolling and search works', async () => 
   const over = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   ok(over <= 0, 'page wider than screen by ' + over + 'px');
   await type(p, 'hmi'); eq((await cards(p))[0], 'hmi');
-  const barH = await p.evaluate(() => document.querySelector('.bar').getBoundingClientRect().height);
-  ok(barH < 260, 'sticky bar takes ' + barH + 'px of the phone screen');
+  const hidden = await p.evaluate(() => [...document.querySelectorAll('.chip')].filter((c) => { const r = c.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth; }).length);
+  eq(hidden, 0, 'every filter chip is fully on screen');
   await p.close();
 });
 
@@ -169,7 +169,7 @@ const OVERFLOW_JS = `(() => {
   const vw = document.documentElement.clientWidth, bad = [];
   const boxOf = (e) => e.closest('.card, header.hero, .bar, .intro, footer');
   for (const e of document.querySelectorAll('body *')) {
-    if (e.closest('dialog, template, .skip, .chips, svg') || !e.getClientRects().length) continue;
+    if (e.closest('dialog, template, .skip, svg') || !e.getClientRects().length) continue;
     const r = e.getBoundingClientRect();
     if (r.width === 0 || r.height === 0) continue;
     if (r.left < -1 || r.right > vw + 1) bad.push((e.id || e.className || e.tagName) + ' outside screen ' + Math.round(r.left) + '..' + Math.round(r.right));
@@ -192,6 +192,33 @@ for (const width of [320, 375, 414, 768, 1024, 1440]) {
   await check(`nothing is cut off at ${width}px wide`, async () => {
     const p = await open('?theme=light', { width, height: 900, isMobile: width < 700, hasTouch: width < 700 });
     const bad = await p.evaluate(OVERFLOW_JS);
+    eq(bad.length, 0, bad.join(' | '));
+    await p.close();
+  });
+}
+
+// Text inside form controls (placeholder, sort box, buttons) can be cut without sticking out of the page.
+const CONTROLS_JS = `(() => {
+  const bad = [], c = document.createElement('canvas').getContext('2d');
+  const room = (e) => { const cs = getComputedStyle(e); return e.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); };
+  const font = (e) => { const cs = getComputedStyle(e); return cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; };
+  const q = document.getElementById('q'); c.font = font(q);
+  if (c.measureText(q.placeholder).width > room(q) + 1) bad.push('search placeholder is cut');
+  const s = document.getElementById('sort'); c.font = font(s);
+  for (const o of s.options) if (c.measureText(o.text).width > room(s) + 1) bad.push('sort option cut: ' + o.text);
+  if (s.scrollHeight > s.clientHeight + 1) bad.push('sort box text cut vertically');
+  for (const b of document.querySelectorAll('button.tool, .chip')) {
+    if (!b.offsetParent) continue;
+    if (b.scrollWidth > b.clientWidth + 1 || b.scrollHeight > b.clientHeight + 1) bad.push('button text cut: ' + b.textContent.trim());
+  }
+  return bad;
+})()`;
+
+for (const width of [320, 360, 390, 414, 500]) {
+  await check(`search box, sort box and buttons show their whole text at ${width}px`, async () => {
+    const p = await open('?theme=light', { width, height: 800, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+    await p.evaluate(() => document.fonts.ready);
+    const bad = await p.evaluate(CONTROLS_JS);
     eq(bad.length, 0, bad.join(' | '));
     await p.close();
   });
