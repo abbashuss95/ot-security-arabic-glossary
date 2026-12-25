@@ -97,6 +97,8 @@ await check('related links jump to the other term', async () => {
   await new Promise((r) => setTimeout(r, 200));
   ok(await p.$eval('#purdue-model', (e) => e.classList.contains('flash')), 'target highlighted');
   ok(await p.$('#purdue-model figure svg'), 'Purdue diagram shown');
+  const below = await p.evaluate(() => document.getElementById('purdue-model').getBoundingClientRect().top >= document.querySelector('.bar').getBoundingClientRect().bottom - 1);
+  ok(below, 'target card is not hidden under the sticky search bar');
   await p.close();
 });
 
@@ -157,6 +159,8 @@ await check('mobile width: no sideways scrolling and search works', async () => 
   const over = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   ok(over <= 0, 'page wider than screen by ' + over + 'px');
   await type(p, 'hmi'); eq((await cards(p))[0], 'hmi');
+  const barH = await p.evaluate(() => document.querySelector('.bar').getBoundingClientRect().height);
+  ok(barH < 260, 'sticky bar takes ' + barH + 'px of the phone screen');
   await p.close();
 });
 

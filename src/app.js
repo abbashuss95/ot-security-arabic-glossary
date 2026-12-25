@@ -151,7 +151,9 @@
     if (!BY_ID[id]) return;
     if (!document.getElementById(id)) { state.q = ''; q.value = ''; state.cat = 'all'; render(); }
     var target = document.getElementById(id);
-    target.scrollIntoView({ block: 'start' });
+    var bar = document.querySelector('.bar');
+    var offset = bar ? bar.getBoundingClientRect().height + 12 : 0;
+    window.scrollTo(0, target.getBoundingClientRect().top + window.pageYOffset - offset);
     document.querySelectorAll('.card.flash').forEach(function (x) { x.classList.remove('flash'); });
     target.classList.add('flash');
     target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true });
