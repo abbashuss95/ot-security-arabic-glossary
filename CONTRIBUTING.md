@@ -2,7 +2,7 @@
 
 Thank you for helping. Most contributions are a new term or a better explanation, and you don't need to write code for either.
 
-شكرًا لمساهمتك. أغلب المساهمات مصطلح جديد أو شرح أوضح، ولا تحتاج إلى برمجة لأيٍّ منهما.
+شكرًا لمساهمتك. أغلب المساهمات مصطلح جديد أو شرح أوضح.
 
 ## Suggest a term without editing files · اقترح مصطلحًا دون تعديل ملفات
 
